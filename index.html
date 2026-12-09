@@ -397,7 +397,7 @@
     <div class="section-head">
       <div>
         <h2 id="remoteTitle">Lowongan remote <span class="accent">asli &amp; otomatis</span></h2>
-        <p>Daftar ini ditarik otomatis dari API publik <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a> setiap halaman dibuka — lowongan beneran dari perusahaan, tombol lamarnya menuju halaman resmi lowongan di Remotive. Umumnya berbahasa Inggris &amp; gajinya dalam USD.</p>
+        <p>Daftar ini ditarik otomatis setiap halaman dibuka dari 4 API lowongan publik: <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">RemoteOK</a>, dan <a href="https://www.arbeitnow.com" target="_blank" rel="noopener">Arbeitnow</a>. Semua lowongan beneran dari perusahaan; tombol lamarnya menuju halaman resmi lowongannya di situs sumber. Umumnya berbahasa Inggris &amp; gaji dalam USD/EUR.</p>
       </div>
     </div>
     <style>
@@ -409,7 +409,7 @@
       .rjob a.apply{margin-top:auto;display:inline-block;background:#ff7a00;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;text-align:center}
     </style>
     <div class="job-grid" id="remoteGrid"><p id="remoteStatus">Memuat lowongan remote terbaru…</p></div>
-    <p class="meta" style="color:#5b6b82;font-size:12px;margin-top:10px">Sumber data: Remotive (remotive.com) — diperbarui otomatis, data tertunda ±24 jam sesuai ketentuan API mereka.</p>
+    <p class="meta" style="color:#5b6b82;font-size:12px;margin-top:10px">Sumber data: Remotive, Jobicy, RemoteOK, Arbeitnow — ditarik otomatis saat halaman dibuka. <span id="remoteCount"></span></p>
   </section>
 
 
@@ -1141,32 +1141,58 @@
 })();
 </script>
 <script>
-/* Lowongan remote live dari API Remotive */
+/* Lowongan live multi-sumber: Remotive + Jobicy + RemoteOK + Arbeitnow */
 (function(){
   var grid = document.getElementById('remoteGrid');
   if(!grid) return;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  fetch('https://remotive.com/api/remote-jobs?limit=12')
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(function(data){
-      var jobs = (data && data.jobs) || [];
-      if(!jobs.length){ grid.innerHTML = '<p>Belum ada data dari Remotive saat ini. Coba muat ulang halaman ini.</p>'; return; }
-      grid.innerHTML = jobs.map(function(j){
-        var loc = j.candidate_required_location || 'Remote';
-        var type = (j.job_type || '').replace(/_/g,' ');
-        var date = j.publication_date ? new Date(j.publication_date).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : '';
+  function money(n){return n ? Number(n).toLocaleString('en-US') : '';}
+  var sources = [
+    { name:'Remotive', load:function(){
+        return fetch('https://remotive.com/api/remote-jobs?limit=20').then(function(r){return r.json();}).then(function(d){
+          return (d.jobs||[]).map(function(j){ return {title:j.title, company:j.company_name, loc:j.candidate_required_location||'Remote', sal:j.salary||'', url:j.url, date:j.publication_date?Date.parse(j.publication_date):0}; });
+        });
+      }},
+    { name:'Jobicy', load:function(){
+        return fetch('https://jobicy.com/api/v2/remote-jobs?count=20').then(function(r){return r.json();}).then(function(d){
+          return (d.jobs||[]).map(function(j){ var sal=''; if(j.annualSalaryMin){ sal='$'+money(j.annualSalaryMin)+(j.annualSalaryMax?' - $'+money(j.annualSalaryMax):'')+' /tahun'; }
+            return {title:j.jobTitle, company:j.companyName, loc:j.jobGeo||'Remote', sal:sal, url:j.url, date:j.pubDate?Date.parse(j.pubDate):0}; });
+        });
+      }},
+    { name:'RemoteOK', load:function(){
+        return fetch('https://remoteok.com/api').then(function(r){return r.json();}).then(function(d){
+          return (Array.isArray(d)?d:[]).filter(function(j){return j && j.position && j.url;}).slice(0,20).map(function(j){ var sal=''; if(j.salary_min){ sal='$'+money(j.salary_min)+(j.salary_max?' - $'+money(j.salary_max):'')+' /tahun'; }
+            return {title:j.position, company:j.company, loc:j.location||'Remote', sal:sal, url:j.url, date:j.date?Date.parse(j.date):0}; });
+        });
+      }},
+    { name:'Arbeitnow', load:function(){
+        return fetch('https://www.arbeitnow.com/api/job-board-api').then(function(r){return r.json();}).then(function(d){
+          return (d.data||[]).slice(0,20).map(function(j){ return {title:j.title, company:j.company_name, loc:(j.location|| (j.remote?'Remote':'Lihat detail')), sal:'', url:j.url, date:j.created_at?j.created_at*1000:0}; });
+        });
+      }}
+  ];
+  Promise.allSettled(sources.map(function(s){ return s.load().then(function(jobs){ return jobs.map(function(j){ j.src=s.name; return j; }); }); }))
+    .then(function(results){
+      var all = [], seen = {};
+      results.forEach(function(res){ if(res.status==='fulfilled'){ res.value.forEach(function(j){ var k=(j.title+'|'+j.company).toLowerCase(); if(!seen[k]){ seen[k]=1; all.push(j); } }); } });
+      if(!all.length){ grid.innerHTML = '<p>Gagal memuat lowongan dari semua sumber saat ini. Coba muat ulang halaman ini.</p>'; return; }
+      all.sort(function(a,b){ return (b.date||0)-(a.date||0); });
+      var shown = all.slice(0,36);
+      grid.innerHTML = shown.map(function(j){
+        var date = j.date ? new Date(j.date).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : '';
         return '<article class="rjob">'
           + '<h3>'+esc(j.title)+'</h3>'
-          + '<div class="co">'+esc(j.company_name)+'</div>'
-          + '<div class="meta">'+esc(loc)+(type ? ' &bull; '+esc(type) : '')+(date ? ' &bull; '+esc(date) : '')+'</div>'
-          + (j.salary ? '<div class="sal">'+esc(j.salary)+'</div>' : '')
-          + '<a class="apply" href="'+esc(j.url)+'" target="_blank" rel="noopener">Lamar di Remotive</a>'
+          + '<div class="co">'+esc(j.company)+'</div>'
+          + '<div class="meta">'+esc(j.loc)+(date ? ' &bull; '+esc(date) : '')+'</div>'
+          + (j.sal ? '<div class="sal">'+esc(j.sal)+'</div>' : '')
+          + '<div class="meta">via '+esc(j.src)+'</div>'
+          + '<a class="apply" href="'+esc(j.url)+'" target="_blank" rel="noopener">Lamar di '+esc(j.src)+'</a>'
           + '</article>';
       }).join('');
+      var c = document.getElementById('remoteCount');
+      if(c) c.textContent = 'Total '+all.length+' lowongan terkumpul dari 4 sumber, menampilkan '+shown.length+' terbaru.';
     })
-    .catch(function(){
-      grid.innerHTML = '<p>Gagal memuat lowongan remote dari Remotive (mungkin koneksi/API sedang bermasalah). Coba muat ulang halaman ini.</p>';
-    });
+    .catch(function(){ grid.innerHTML = '<p>Gagal memuat lowongan. Coba muat ulang halaman ini.</p>'; });
 })();
 </script>
 </body>
