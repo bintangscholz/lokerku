@@ -444,6 +444,26 @@
     </div>
   </section>
 
+  <!-- ================= LOWONGAN REMOTE LIVE (API REMOTIVE) ================= -->
+  <section class="section" id="remote" aria-labelledby="remoteTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="remoteTitle">Lowongan remote <span class="accent">asli &amp; otomatis</span></h2>
+        <p>Daftar ini ditarik otomatis dari API publik <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a> setiap halaman dibuka — lowongan beneran dari perusahaan, tombol lamarnya menuju halaman resmi lowongan di Remotive. Umumnya berbahasa Inggris &amp; gajinya dalam USD.</p>
+      </div>
+    </div>
+    <style>
+      .rjob{background:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+      .rjob h3{margin:0;font-size:17px}
+      .rjob .co{color:#0b5ed7;font-weight:700}
+      .rjob .meta{color:#5b6b82;font-size:13px}
+      .rjob .sal{color:#1c7c43;font-weight:700;font-size:14px}
+      .rjob a.apply{margin-top:auto;display:inline-block;background:#ff7a00;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;text-align:center}
+    </style>
+    <div class="job-grid" id="remoteGrid"><p id="remoteStatus">Memuat lowongan remote terbaru…</p></div>
+    <p class="meta" style="color:#5b6b82;font-size:12px;margin-top:10px">Sumber data: Remotive (remotive.com) — diperbarui otomatis, data tertunda ±24 jam sesuai ketentuan API mereka.</p>
+  </section>
+
   <!-- ================= MISI KARIER ================= -->
   <section class="section" id="misi" aria-labelledby="misiTitle">
     <div class="section-head">
@@ -1116,6 +1136,35 @@
   renderPoints();
   renderMissions();
   renderApplications();
+})();
+</script>
+<script>
+/* Lowongan remote live dari API Remotive */
+(function(){
+  var grid = document.getElementById('remoteGrid');
+  if(!grid) return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  fetch('https://remotive.com/api/remote-jobs?limit=12')
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(data){
+      var jobs = (data && data.jobs) || [];
+      if(!jobs.length){ grid.innerHTML = '<p>Belum ada data dari Remotive saat ini. Coba muat ulang halaman ini.</p>'; return; }
+      grid.innerHTML = jobs.map(function(j){
+        var loc = j.candidate_required_location || 'Remote';
+        var type = (j.job_type || '').replace(/_/g,' ');
+        var date = j.publication_date ? new Date(j.publication_date).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : '';
+        return '<article class="rjob">'
+          + '<h3>'+esc(j.title)+'</h3>'
+          + '<div class="co">'+esc(j.company_name)+'</div>'
+          + '<div class="meta">'+esc(loc)+(type ? ' &bull; '+esc(type) : '')+(date ? ' &bull; '+esc(date) : '')+'</div>'
+          + (j.salary ? '<div class="sal">'+esc(j.salary)+'</div>' : '')
+          + '<a class="apply" href="'+esc(j.url)+'" target="_blank" rel="noopener">Lamar di Remotive</a>'
+          + '</article>';
+      }).join('');
+    })
+    .catch(function(){
+      grid.innerHTML = '<p>Gagal memuat lowongan remote dari Remotive (mungkin koneksi/API sedang bermasalah). Coba muat ulang halaman ini.</p>';
+    });
 })();
 </script>
 </body>
