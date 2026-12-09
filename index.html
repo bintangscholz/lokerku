@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>LokerKu — Cari Lowongan Kerja &amp; Misi Karier</title>
+<title>LokerKu — Lowongan Freelance Remote dari API</title>
+<meta name="description" content="Lowongan dan proyek freelance remote asli dari API Freelancer.com, RemoteJobs.org, dan Remotive. Lamar langsung lewat link resmi sumbernya." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -160,7 +161,7 @@
   .filter-bar .sel{flex:1 1 150px}
   .result-info{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:18px 2px 14px;color:var(--muted);font-size:14.5px}
   .result-info b{color:var(--ink)}
-  .example-note{background:var(--orange-soft);border:1px dashed var(--orange);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+  .api-note{background:var(--orange-soft);border:1px dashed var(--orange);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
   .job-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media (max-width:980px){.job-grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){.job-grid{grid-template-columns:1fr}}
@@ -292,6 +293,11 @@
   .job-contact svg{flex:none;color:var(--blue)}
   .success-box{text-align:center;padding:18px 6px}
   .success-icon{width:68px;height:68px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 14px}
+  .api-note{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .api-note .btn{padding:8px 16px}
+  .loading-row{display:flex;gap:12px;align-items:center;justify-content:center;padding:44px 24px;color:var(--muted);font-weight:700}
+  .spinner{width:26px;height:26px;border-radius:50%;border:3px solid var(--blue-mid);border-top-color:var(--blue);animation:spin .8s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .toast{position:fixed;left:50%;transform:translate(-50%,90px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--blue-deep);color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);z-index:200;transition:transform .3s ease;max-width:min(92vw,480px);text-align:center;font-size:15px}
   .toast.show{transform:translate(-50%,0)}
 </style>
@@ -307,10 +313,9 @@
       <span>Loker<em>Ku</em></span>
     </a>
     <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="#lowongan">Lowongan</a>
+      <a href="#lowongan">Lowongan Freelance</a>
       <a href="#misi">Misi Karier</a>
       <a href="#cv">Profil &amp; CV</a>
-      <a href="#pasang">Pasang Lowongan</a>
     </nav>
     <span class="points-pill" id="headerPoints" title="Poin Misi Karier kamu">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
@@ -323,20 +328,20 @@
 <section class="hero" id="atas">
   <div class="wrap hero-inner">
     <div>
-      <span class="hero-badge"><i></i> Lowongan kerja + misi karier dalam satu tempat</span>
-      <h1>Cari kerja lebih cepat, <span class="hl">mulai dari sini.</span></h1>
-      <p class="hero-sub">Temukan lowongan berdasarkan kota dan kategori, lihat kontak perusahaan yang bisa dihubungi, lalu selesaikan Misi Karier untuk mengumpulkan poin dan lencana kesiapan kerja.</p>
+      <span class="hero-badge"><i></i> Khusus freelance remote, langsung dari API</span>
+      <h1>Kerja freelance remote, <span class="hl">langsung dari sumbernya.</span></h1>
+      <p class="hero-sub">Isinya cuma proyek dan lowongan freelance remote asli yang ditarik dari API Freelancer.com, RemoteJobs.org, dan Remotive. Tidak ada lowongan contoh — melamarnya langsung lewat link resmi sumbernya.</p>
       <form class="search-card" id="heroSearch" role="search">
         <div class="grow search-field">
           <label class="sr-only" for="heroKeyword" style="position:absolute;left:-9999px">Kata kunci pekerjaan</label>
-          <input class="input" id="heroKeyword" type="search" placeholder="Posisi, perusahaan, atau keahlian…" autocomplete="off" list="searchSuggestions">
+          <input class="input" id="heroKeyword" type="search" placeholder="Proyek, keahlian, atau perusahaan…" autocomplete="off" list="searchSuggestions">
           <button class="clear-search" type="button" id="heroClear" aria-label="Hapus kata kunci pencarian" hidden>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
         <div class="sel">
-          <label for="heroCity" style="position:absolute;left:-9999px">Kota</label>
-          <select class="input" id="heroCity"><option value="">Semua kota</option></select>
+          <label for="heroCity" style="position:absolute;left:-9999px">Lokasi</label>
+          <select class="input" id="heroCity"><option value="">Semua lokasi</option></select>
         </div>
         <button class="btn btn-orange" type="submit">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -347,27 +352,28 @@
       <p class="search-status" id="heroSearchStatus" role="status" aria-live="polite" hidden></p>
       <div class="hero-quick">
         <span>Populer:</span>
-        <button class="chip" type="button" data-quick="Admin">Admin</button>
-        <button class="chip" type="button" data-quick="Gudang">Gudang</button>
-        <button class="chip" type="button" data-quick="Customer Service">Customer Service</button>
-        <button class="chip" type="button" data-quick="Remote">Remote</button>
+        <button class="chip" type="button" data-quick="Design">Design</button>
+        <button class="chip" type="button" data-quick="Writing">Writing</button>
+        <button class="chip" type="button" data-quick="Video">Video</button>
+        <button class="chip" type="button" data-quick="Programming">Programming</button>
+        <button class="chip" type="button" data-quick="Indonesia">Bisa dari Indonesia</button>
       </div>
       <div class="hero-stats">
-        <div><b id="statJobs">–</b><small>lowongan ditampilkan</small></div>
-        <div><b id="statCities">–</b><small>kota + remote</small></div>
+        <div><b id="statJobs">–</b><small>lowongan freelance</small></div>
+        <div><b id="statSources">3</b><small>sumber API</small></div>
         <div><b>320</b><small>poin misi bisa dikumpulkan</small></div>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <div class="float-card fc-1">
         <div class="fc-top">
-          <span class="fc-avatar" style="background:var(--blue)">A</span>
+          <span class="fc-avatar" style="background:var(--blue)">F</span>
           <div>
-            <h3>Admin Operasional</h3>
-            <p class="fc-sub">Jakarta · Full-time</p>
+            <h3>Proyek Freelance</h3>
+            <p class="fc-sub">Remote · dari API</p>
           </div>
         </div>
-        <div class="fc-tags"><span class="tag">Rp4,5–6 jt/bln</span><span class="tag orange">Baru</span></div>
+        <div class="fc-tags"><span class="tag">Budget proyek / per jam</span><span class="tag orange">Freelance</span></div>
       </div>
       <div class="float-card fc-2">
         <div class="fc-points">
@@ -389,7 +395,7 @@
     <div class="section-head">
       <div>
         <h2 id="katTitle">Jelajahi berdasarkan <span class="accent">kategori</span></h2>
-        <p>Ketuk kategori untuk langsung menyaring daftar lowongan di bawah.</p>
+        <p>Kategori mengikuti data yang masuk dari API. Ketuk untuk langsung menyaring daftar di bawah.</p>
       </div>
     </div>
     <div class="cat-grid" id="catGrid"></div>
@@ -399,30 +405,32 @@
   <section class="section" id="lowongan" aria-labelledby="jobTitle">
     <div class="section-head">
       <div>
-        <h2 id="jobTitle">Lowongan <span class="accent">terbaru</span></h2>
-        <p>Saring berdasarkan kata kunci, kota, kategori, dan tipe kerja. Ketuk kartu untuk melihat detail dan kontak yang bisa dihubungi untuk melamar.</p>
+        <h2 id="jobTitle">Lowongan freelance <span class="accent">terbaru</span></h2>
+        <p>Semua yang tampil di sini freelance remote dari API — bukan lowongan contoh dan bukan full-time. Ketuk kartu untuk melihat detail dan link resmi untuk melamar atau mengirim penawaran.</p>
       </div>
     </div>
 
     <div class="filter-bar">
       <div class="grow search-field">
-        <input class="input" id="fKeyword" type="search" placeholder="Cari posisi / perusahaan / keahlian…" aria-label="Kata kunci" autocomplete="off" list="searchSuggestions">
+        <input class="input" id="fKeyword" type="search" placeholder="Cari proyek / keahlian / perusahaan…" aria-label="Kata kunci" autocomplete="off" list="searchSuggestions">
         <button class="clear-search" type="button" id="fClear" aria-label="Hapus kata kunci pencarian" hidden>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <div class="sel"><select class="input" id="fCity" aria-label="Kota"><option value="">Semua kota</option></select></div>
+      <div class="sel"><select class="input" id="fCity" aria-label="Lokasi"><option value="">Semua lokasi</option></select></div>
       <div class="sel"><select class="input" id="fCategory" aria-label="Kategori"><option value="">Semua kategori</option></select></div>
       <div class="sel">
-        <select class="input" id="fType" aria-label="Tipe kerja">
-          <option value="">Semua tipe</option>
-          <option>Full-time</option><option>Part-time</option><option>Kontrak</option><option>Magang</option><option>Remote</option>
+        <select class="input" id="fType" aria-label="Jenis freelance">
+          <option value="">Semua freelance</option>
+          <option value="project">Proyek (budget tetap)</option>
+          <option value="hourly">Per jam</option>
+          <option value="contract">Freelance / kontrak</option>
         </select>
       </div>
       <div class="sel">
         <select class="input" id="fSort" aria-label="Urutkan">
           <option value="new">Terbaru dulu</option>
-          <option value="salary">Gaji tertinggi</option>
+          <option value="salary">Budget tertinggi (perkiraan)</option>
         </select>
       </div>
     </div>
@@ -432,13 +440,16 @@
       <button class="btn btn-ghost" type="button" id="resetFilter" style="padding:8px 16px">Reset filter</button>
     </div>
 
-    <p class="example-note"><strong>Catatan:</strong> lowongan bertanda “Contoh” tidak punya perusahaan dan kontak asli, jadi tidak ada tombol kirim lamaran untuk lowongan itu. Lowongan asli mencantumkan kontak atau link resmi dari sumbernya di detail lowongan.</p>
+    <div class="api-note"><span id="apiStatus" role="status" aria-live="polite">Memuat lowongan freelance dari API…</span><button class="btn btn-ghost" type="button" id="refreshJobs">Perbarui dari API</button></div>
 
     <div class="job-grid" id="jobGrid"></div>
     <div class="empty" id="jobEmpty" hidden>
-      <h3>Tidak ada lowongan yang cocok</h3>
+      <h3 id="emptyTitle">Tidak ada lowongan yang cocok</h3>
       <p id="emptyText">Coba longgarkan filter atau gunakan kata kunci lain.</p>
-      <div class="btn-row" style="justify-content:center"><button class="btn btn-orange" type="button" id="emptyReset">Tampilkan semua lowongan</button></div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-orange" type="button" id="emptyReset">Tampilkan semua lowongan</button>
+        <button class="btn btn-orange" type="button" id="emptyRetry" hidden>Coba muat lagi dari API</button>
+      </div>
     </div>
   </section>
 
@@ -447,7 +458,7 @@
     <div class="section-head">
       <div>
         <h2 id="misiTitle">Misi <span class="accent">Karier</span></h2>
-        <p>Selesaikan langkah nyata menuju pekerjaan impianmu — lengkapi profil, buat CV, lamar lowongan, dan uji kesiapanmu. Setiap misi memberi poin dan membuka lencana.</p>
+        <p>Selesaikan langkah nyata menuju proyek freelance pertamamu — lengkapi profil, buat CV, simpan lowongan, dan uji kesiapanmu. Setiap misi memberi poin dan membuka lencana.</p>
       </div>
     </div>
 
@@ -478,7 +489,7 @@
         <div class="form-grid">
           <label class="field"><span>Nama lengkap *</span><input class="input" id="pName" type="text" placeholder="cth. Bintang Scholz" autocomplete="name"></label>
           <label class="field"><span>Kota domisili</span><input class="input" id="pCity" type="text" placeholder="cth. Jakarta"></label>
-          <label class="field"><span>Posisi yang dicari *</span><input class="input" id="pRole" type="text" placeholder="cth. Admin Gudang"></label>
+          <label class="field"><span>Posisi yang dicari *</span><input class="input" id="pRole" type="text" placeholder="cth. Freelance Video Editor"></label>
           <label class="field"><span>Pendidikan terakhir</span>
             <select class="input" id="pEdu">
               <option value="">Pilih pendidikan</option>
@@ -486,7 +497,7 @@
             </select>
           </label>
         </div>
-        <label class="field"><span>Keahlian (pisahkan dengan koma)</span><input class="input" id="pSkills" type="text" placeholder="cth. Microsoft Excel, input data, komunikasi"></label>
+        <label class="field"><span>Keahlian (pisahkan dengan koma)</span><input class="input" id="pSkills" type="text" placeholder="cth. Desain logo, edit video, copywriting"></label>
         <label class="field"><span>Pengalaman singkat</span><textarea class="input" id="pExp" placeholder="Ceritakan pengalaman kerja / magang / organisasi yang relevan…"></textarea></label>
         <div class="btn-row">
           <button class="btn btn-blue" type="submit">Simpan profil (+50 poin)</button>
@@ -508,71 +519,26 @@
     </div>
   </section>
 
-  <!-- ================= PASANG LOWONGAN ================= -->
-  <section class="section" id="pasang" aria-labelledby="postTitle">
-    <div class="section-head">
-      <div>
-        <h2 id="postTitle">Untuk perusahaan: <span class="accent">pasang lowongan</span></h2>
-        <p>Punya posisi kosong? Isi formulir ini, cantumkan kontak yang bisa dihubungi pelamar, dan lowonganmu langsung tampil di daftar di atas.</p>
-      </div>
-    </div>
-
-    <div class="post-layout">
-      <div class="panel">
-        <h3>Kenapa pasang di LokerKu?</h3>
-        <div class="benefit">
-          <span class="m-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></span>
-          <div><b>Tampil seketika</b><p>Lowongan langsung muncul di daftar dan bisa dicari berdasarkan kota &amp; kategori.</p></div>
-        </div>
-        <div class="benefit">
-          <span class="m-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-          <div><b>Kandidat lebih siap</b><p>Pencari kerja di sini didorong melengkapi profil dan CV lewat Misi Karier sebelum melamar.</p></div>
-        </div>
-        <div class="benefit">
-          <span class="m-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-          <div><b>Proses yang jujur</b><p>Tanpa janji manis — kandidat melamar karena posisinya cocok, bukan karena iming-iming.</p></div>
-        </div>
-      </div>
-
-      <form class="panel" id="postForm" novalidate>
-        <div class="form-grid">
-          <label class="field"><span>Judul posisi *</span><input class="input" id="jTitle" type="text" placeholder="cth. Kasir Toko"></label>
-          <label class="field"><span>Nama perusahaan *</span><input class="input" id="jCompany" type="text" placeholder="cth. PT Maju Bersama"></label>
-          <label class="field"><span>Kota *</span><input class="input" id="jCity" type="text" placeholder="cth. Bandung / Remote"></label>
-          <label class="field"><span>Kategori</span><select class="input" id="jCategory"></select></label>
-          <label class="field"><span>Tipe kerja</span>
-            <select class="input" id="jType"><option>Full-time</option><option>Part-time</option><option>Kontrak</option><option>Magang</option><option>Remote</option></select>
-          </label>
-          <label class="field"><span>Gaji per bulan (Rp)</span><input class="input" id="jSalary" type="text" inputmode="numeric" placeholder="cth. 4500000"></label>
-        </div>
-        <label class="field"><span>Kontak yang bisa dihubungi pelamar *</span><input class="input" id="jContact" type="text" placeholder="cth. hr@perusahaan.com / 08xxxxxxxxxx / https://…" autocomplete="off"></label>
-        <label class="field"><span>Deskripsi &amp; syarat singkat *</span><textarea class="input" id="jDesc" placeholder="Tugas utama dan syarat pendidikan/pengalaman…"></textarea></label>
-        <div class="btn-row"><button class="btn btn-orange" type="submit">Pasang lowongan</button></div>
-        <p class="hint">Kontak itu ditampilkan di detail lowongan supaya pelamar menghubungi perusahaanmu langsung. Lowongan yang ditambahkan tampil selama sesi ini.</p>
-      </form>
-    </div>
-  </section>
-
   <!-- ================= FAQ ================= -->
   <section class="section" aria-labelledby="faqTitle" style="padding-bottom:8px">
     <div class="section-head">
       <div><h2 id="faqTitle">Pertanyaan <span class="accent">umum</span></h2></div>
     </div>
     <details class="faq">
-      <summary>Apakah melamar di LokerKu berbayar?</summary>
-      <p>Tidak. Mencari lowongan dan menyelesaikan Misi Karier gratis untuk pencari kerja. Melamarnya langsung ke perusahaan lewat kontak atau link resmi yang tercantum di detail lowongan — tidak ada form kirim lamaran di situs ini. Hati-hati terhadap pihak yang meminta bayaran mengatasnamakan lowongan — perusahaan yang sah tidak memungut biaya dari kandidat.</p>
+      <summary>Lowongan di sini dari mana? Apakah asli?</summary>
+      <p>Semua lowongan ditarik langsung dari API publik Freelancer.com (proyek freelance aktif), RemoteJobs.org (filter freelance), dan Remotive (filter freelance) setiap halaman dibuka. Tidak ada lowongan contoh. Melamar atau mengirim penawaran dilakukan di situs sumbernya lewat link resmi di detail lowongan — tidak ada form kirim lamaran di situs ini.</p>
+    </details>
+    <details class="faq">
+      <summary>Budget proyek dan bayaran per jam itu maksudnya apa?</summary>
+      <p>Proyek freelance biasanya dibayar per proyek (budget tetap) atau per jam kerja, sesuai yang dicantumkan klien di sumbernya. Angka yang tampil persis dari API sumbernya, dalam mata uang aslinya. Baca detail proyeknya baik-baik sebelum mengirim penawaran.</p>
+    </details>
+    <details class="faq">
+      <summary>Bagaimana menghindari penipuan freelance?</summary>
+      <p>Jangan pernah membayar biaya apa pun untuk mendapatkan proyek, jangan pindah ke chat pribadi sebelum kesepakatan jelas di platform sumbernya, dan waspadai budget yang terlalu besar untuk pekerjaan yang terlalu mudah. Klien yang sah tidak memungut bayaran dari freelancer.</p>
     </details>
     <details class="faq">
       <summary>Poin Misi Karier bisa ditukar apa?</summary>
       <p>Poin dipakai untuk naik level dan membuka lencana kesiapan kerja di profilmu — bukti kamu sudah melengkapi profil, membuat CV, dan berlatih lewat kuis. Poin bukan uang dan tidak bisa dicairkan.</p>
-    </details>
-    <details class="faq">
-      <summary>Bagaimana cara perusahaan memasang lowongan?</summary>
-      <p>Isi formulir “Pasang Lowongan” di halaman ini: judul posisi, nama perusahaan, kota, kategori, deskripsi, dan kontak yang bisa dihubungi pelamar (email, WhatsApp, atau link lamaran). Kontak itu yang ditampilkan di detail lowongan.</p>
-    </details>
-    <details class="faq">
-      <summary>Tips agar lamaran dilirik perusahaan?</summary>
-      <p>Lengkapi profil dan CV, sesuaikan pesan lamaran dengan posisi yang dilamar, dan sebutkan keahlian yang relevan secara spesifik. Misi Karier di atas memandu langkah-langkahnya satu per satu.</p>
     </details>
   </section>
 </main>
@@ -585,23 +551,24 @@
           <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
           <span>Loker<em>Ku</em></span>
         </a>
-        <p>Portal lowongan kerja berbahasa Indonesia dengan Misi Karier — bantu pencari kerja lebih siap, dan perusahaan menemukan kandidat yang tepat.</p>
+        <p>Portal lowongan freelance remote berbahasa Indonesia — proyek dan lowongan freelance asli dari API, plus Misi Karier untuk membantumu lebih siap.</p>
       </div>
       <nav class="foot-links" aria-label="Tautan pencari kerja">
         <b>Pencari kerja</b>
-        <a href="#lowongan">Cari lowongan</a>
+        <a href="#lowongan">Lowongan freelance</a>
         <a href="#misi">Misi Karier</a>
         <a href="#cv">Profil &amp; CV</a>
       </nav>
-      <nav class="foot-links" aria-label="Tautan perusahaan">
-        <b>Perusahaan</b>
-        <a href="#pasang">Pasang lowongan</a>
-        <a href="#lowongan">Lihat daftar lowongan</a>
+      <nav class="foot-links" aria-label="Sumber API">
+        <b>Sumber API</b>
+        <a href="https://www.freelancer.com" target="_blank" rel="noopener">Freelancer.com</a>
+        <a href="https://remotejobs.org" target="_blank" rel="noopener">RemoteJobs.org</a>
+        <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>
       </nav>
     </div>
     <div class="foot-bottom">
       <span>© <span id="year"></span> LokerKu</span>
-      <span>Lowongan bertanda “Contoh” tidak punya kontak asli. Lowongan asli mencantumkan kontak/link resmi sumbernya.</span>
+      <span>Data lowongan dari API Freelancer.com, RemoteJobs.org &amp; Remotive. Lamar lewat link resmi sumbernya.</span>
     </div>
   </div>
 </footer>
@@ -640,32 +607,232 @@
 (function(){
   "use strict";
 
-  /* ---------------- Data contoh lowongan ---------------- */
-  var CATEGORIES = [
-    {name:"Admin & Operasional", icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>'},
-    {name:"Penjualan & Marketing", icon:'<path d="M3 11l18-7-4 16-6-5-3 4z"/><path d="M11 15l10-11"/>'},
-    {name:"Gudang & Logistik", icon:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'},
-    {name:"Customer Service", icon:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/>'},
-    {name:"Teknologi", icon:'<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>'},
-    {name:"Kuliner & F&B", icon:'<path d="M4 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2M6 2v20M20 15V2a5 5 0 0 0-4 5v6a2 2 0 0 0 2 2h2zm0 0v7"/>'},
-    {name:"Produksi & Manufaktur", icon:'<path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/>'},
-    {name:"Keuangan", icon:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'}
+  /* ---------------- Lowongan freelance dari API ----------------
+     Isi LokerKu khusus freelance remote. Tiga sumber API publik yang
+     terbuka untuk browser (CORS *), semuanya disaring freelance saja:
+     - Freelancer.com: proyek freelance aktif (bukan proyek lokal)
+     - RemoteJobs.org: filter type=freelance (kontraktor), bukan hybrid/onsite
+     - Remotive: hanya job_type=freelance
+     Tidak ada lowongan contoh dan tidak ada full-time di daftar ini. */
+  /* API-START */
+  var jobs = [];
+  var apiState = {loading:true, error:false, loadedSources:[], failedSources:[]};
+
+  function stripHtml(html){
+    return String(html==null?"":html)
+      .replace(/<script[\s\S]*?<\/script>/gi," ")
+      .replace(/<style[\s\S]*?<\/style>/gi," ")
+      .replace(/<br\s*\/?>/gi,"\n")
+      .replace(/<\/p>/gi,"\n")
+      .replace(/<[^>]+>/g," ")
+      .replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&lt;/gi,"<")
+      .replace(/&gt;/gi,">").replace(/&quot;/gi,'"').replace(/&#0?39;|&apos;/gi,"'")
+      .replace(/&#(\d+);/g,function(m,n){return String.fromCharCode(Number(n));})
+      .replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
+  }
+  function truncateText(t,max){
+    t=String(t||"").trim();
+    return t.length>max ? t.slice(0,max).trim()+"…" : t;
+  }
+  function locationLabel(raw){
+    var loc=String(raw||"").trim();
+    if(!loc) return "Remote";
+    if(/anywhere|worldwide/i.test(loc)) return "Worldwide / remote";
+    if(loc.length>42) return /indonesia/i.test(loc) ? "Banyak negara (termasuk Indonesia)" : "Banyak negara";
+    return loc;
+  }
+  function fmtMoney(n){
+    return Number(n).toLocaleString("id-ID",{maximumFractionDigits:2});
+  }
+  function budgetText(code,min,max){
+    if(!min && !max) return "";
+    if(min && max && min!==max) return code+" "+fmtMoney(min)+"–"+fmtMoney(max);
+    return code+" "+fmtMoney(max||min);
+  }
+
+  function normalizeFreelancer(data){
+    var projects=(data && data.result && data.result.projects) || [];
+    return projects.filter(function(pr){
+      return pr && pr.title && pr.seo_url && !pr.local && !pr.nonpublic && !pr.deleted;
+    }).map(function(pr){
+      var skills=(pr.jobs||[]).map(function(j){return j.name;}).filter(Boolean);
+      var category=(pr.jobs && pr.jobs[0] && pr.jobs[0].category && pr.jobs[0].category.name) || "Freelance";
+      var cur=pr.currency||{};
+      var budget=pr.budget||{};
+      var hourly=pr.type==="hourly";
+      return {
+        id:"freelancer-"+pr.id,
+        title:pr.title,
+        company:"Klien di Freelancer.com",
+        city:"Remote / online",
+        locationRaw:"Remote online worldwide Indonesia",
+        category:category,
+        type:hourly?"Freelance per jam":"Freelance proyek",
+        typeKey:hourly?"hourly":"project",
+        salaryText:budgetText(cur.code||"USD",budget.minimum,budget.maximum),
+        salaryNote:hourly?"budget per jam":"budget proyek",
+        salarySort:(budget.maximum||budget.minimum||0)*(cur.exchange_rate||1)*(hourly?160:1),
+        postedAt:(pr.time_submitted||pr.submitdate||0)*1000,
+        tags:skills.slice(0,4),
+        desc:truncateText(stripHtml(pr.preview_description||pr.description),1400),
+        req:skills,
+        bidCount:(pr.bid_stats && pr.bid_stats.bid_count) || 0,
+        source:"Freelancer.com",
+        url:"https://www.freelancer.com/projects/"+pr.seo_url
+      };
+    });
+  }
+
+  function normalizeRemoteJobs(data){
+    var list=(data && data.data) || [];
+    return list.filter(function(j){
+      var arrangement=((j.location_normalization||{}).work_arrangement)||"";
+      var types=j.employment_types||[];
+      return j && j.title && j.url && arrangement!=="hybrid" && arrangement!=="onsite"
+        && types.indexOf("CONTRACTOR")!==-1;
+    }).map(function(j){
+      var periodLabel={hour:"/jam",day:"/hari",week:"/minggu",month:"/bulan",year:"/tahun"}[j.salary_period]||"";
+      var periodFactor={hour:160,day:22,week:4.33,month:1,year:1/12}[j.salary_period]||1;
+      var salaryText=j.salary_text || (budgetText(j.salary_currency||"USD",j.salary_min,j.salary_max)
+        ? budgetText(j.salary_currency||"USD",j.salary_min,j.salary_max)+periodLabel : "");
+      var skills=((j.search_facts||{}).required_skills)||[];
+      return {
+        id:"remotejobs-"+j.id,
+        title:j.title,
+        company:(j.company && j.company.name) || "Perusahaan",
+        city:locationLabel(j.location),
+        locationRaw:j.location||"Remote",
+        category:(j.category && j.category.name) || "Freelance",
+        type:"Freelance / kontrak",
+        typeKey:"contract",
+        salaryText:salaryText,
+        salaryNote:"bayaran dari sumber",
+        salarySort:(j.salary_max||j.salary_min||0)*periodFactor,
+        postedAt:Date.parse(j.posted_at||"")||0,
+        tags:skills.slice(0,4),
+        desc:truncateText(stripHtml(j.description),1400),
+        req:skills,
+        bidCount:0,
+        source:"RemoteJobs.org",
+        url:j.apply_url||j.url
+      };
+    });
+  }
+
+  function normalizeRemotive(data){
+    var list=(data && data.jobs) || [];
+    return list.filter(function(j){
+      return j && j.title && j.url && j.job_type==="freelance";
+    }).map(function(j){
+      var salary=String(j.salary||"").trim();
+      var nums=salary.replace(/,/g,"").match(/(\d+(?:\.\d+)?)\s*(k)?/gi)||[];
+      var top=0;
+      nums.forEach(function(n){
+        var v=parseFloat(n); if(/k/i.test(n)) v*=1000; if(v>top) top=v;
+      });
+      return {
+        id:"remotive-"+j.id,
+        title:j.title,
+        company:j.company_name||"Perusahaan",
+        city:locationLabel(j.candidate_required_location),
+        locationRaw:(j.candidate_required_location||"Remote")+
+          (/worldwide|anywhere/i.test(j.candidate_required_location||"")?" Indonesia":""),
+        category:j.category||"Freelance",
+        type:"Freelance / kontrak",
+        typeKey:"contract",
+        salaryText:salary,
+        salaryNote:"bayaran dari sumber",
+        salarySort:/hour|jam/i.test(salary)?top*160:(top>1000?top/12:top),
+        postedAt:Date.parse(j.publication_date||"")||0,
+        tags:(j.tags||[]).slice(0,4),
+        desc:truncateText(stripHtml(j.description),1400),
+        req:[],
+        bidCount:0,
+        source:"Remotive",
+        url:j.url
+      };
+    });
+  }
+
+  var API_SOURCES=[
+    {name:"Freelancer.com",
+     url:"https://www.freelancer.com/api/projects/0.1/projects/active/?limit=50&job_details=true",
+     normalize:normalizeFreelancer},
+    {name:"RemoteJobs.org",
+     url:"https://remotejobs.org/api/v1/jobs?type=freelance&limit=50",
+     normalize:normalizeRemoteJobs},
+    {name:"Remotive",
+     url:"https://remotive.com/api/remote-jobs?limit=100",
+     normalize:normalizeRemotive}
   ];
 
-  var jobs = [
-    {id:1,title:"Admin Operasional",company:"Mitra Distribusi (Contoh)",city:"Jakarta",category:"Admin & Operasional",type:"Full-time",salaryMin:4500000,salaryMax:6000000,days:0,tags:["Excel","Input Data","Arsip"],desc:"Membantu kelancaran operasional harian: input data penjualan, mengelola arsip dokumen, dan menyusun laporan mingguan untuk tim.",req:["Pendidikan minimal SMA/SMK","Terbiasa Microsoft Excel & Word","Teliti dan rapi dalam administrasi"],example:true},
-    {id:2,title:"Staff Gudang",company:"Mitra Logistik (Contoh)",city:"Bekasi",category:"Gudang & Logistik",type:"Full-time",salaryMin:4200000,salaryMax:5200000,days:1,tags:["Picking","Packing","Stok Opname"],desc:"Melakukan penerimaan, penyimpanan, picking, dan packing barang sesuai SOP gudang, serta membantu stok opname berkala.",req:["Sehat jasmani, siap kerja shift","Pengalaman gudang jadi nilai tambah","Mampu bekerja dalam tim"],example:true},
-    {id:3,title:"Customer Service Online",company:"Mitra Retail Online (Contoh)",city:"Remote",category:"Customer Service",type:"Remote",salaryMin:3800000,salaryMax:5000000,days:1,tags:["Chat","Email","Komunikasi"],desc:"Menjawab pertanyaan pelanggan lewat chat dan email, membantu proses retur, dan mencatat keluhan untuk diteruskan ke tim terkait.",req:["Komunikasi tertulis yang baik","Punya laptop & koneksi internet stabil","Sabar dan solutif menghadapi pelanggan"],example:true},
-    {id:4,title:"Sales Lapangan",company:"Mitra FMCG (Contoh)",city:"Surabaya",category:"Penjualan & Marketing",type:"Full-time",salaryMin:4000000,salaryMax:7000000,days:2,tags:["Kunjungan Toko","Target","SIM C"],desc:"Mengunjungi toko mitra sesuai rute, memastikan ketersediaan produk, dan mencapai target penjualan bulanan. Ada insentif di luar gaji pokok.",req:["Memiliki motor & SIM C aktif","Berpengalaman sales lebih disukai","Komunikatif dan terbiasa target"],example:true},
-    {id:5,title:"Barista",company:"Kedai Kopi (Contoh)",city:"Bandung",category:"Kuliner & F&B",type:"Part-time",salaryMin:2500000,salaryMax:3500000,days:2,tags:["Espresso","Latte Art","Kasir"],desc:"Menyiapkan minuman kopi dan non-kopi, melayani pelanggan di kasir, serta menjaga kebersihan area bar.",req:["Pengalaman barista minimal 6 bulan","Ramah dan cekatan","Bersedia kerja akhir pekan"],example:true},
-    {id:6,title:"Junior Web Developer",company:"Studio Digital (Contoh)",city:"Yogyakarta",category:"Teknologi",type:"Full-time",salaryMin:5500000,salaryMax:8000000,days:3,tags:["HTML/CSS","JavaScript","Git"],desc:"Membantu pengembangan website klien: membuat halaman responsif, memperbaiki bug, dan berkolaborasi dengan desainer.",req:["Menguasai HTML, CSS, JavaScript dasar","Pernah membuat proyek/portofolio web","Mau belajar framework modern"],example:true},
-    {id:7,title:"Operator Produksi",company:"Pabrik Manufaktur (Contoh)",city:"Semarang",category:"Produksi & Manufaktur",type:"Kontrak",salaryMin:3600000,salaryMax:4500000,days:3,tags:["Shift","QC Dasar","SOP"],desc:"Mengoperasikan mesin produksi sesuai SOP, memeriksa kualitas hasil produksi, dan melaporkan kendala ke supervisor.",req:["Pendidikan minimal SMA/SMK","Siap kerja shift termasuk malam","Disiplin dan mengikuti SOP keselamatan"],example:true},
-    {id:8,title:"Staff Keuangan / Accounting",company:"Mitra Jasa (Contoh)",city:"Jakarta",category:"Keuangan",type:"Full-time",salaryMin:5000000,salaryMax:7000000,days:4,tags:["Jurnal","Rekonsiliasi","Excel"],desc:"Mencatat transaksi harian, melakukan rekonsiliasi bank, dan membantu penyusunan laporan keuangan bulanan.",req:["Pendidikan D3/S1 Akuntansi","Paham dasar jurnal & laporan keuangan","Teliti dengan angka"],example:true},
-    {id:9,title:"Admin Marketplace",company:"Toko Online (Contoh)",city:"Tangerang",category:"Admin & Operasional",type:"Full-time",salaryMin:4000000,salaryMax:5500000,days:4,tags:["Shopee/Tokopedia","Upload Produk","Chat Pelanggan"],desc:"Mengelola toko di marketplace: upload produk, membalas chat pelanggan, memproses pesanan, dan memantau stok.",req:["Terbiasa dengan marketplace","Cepat membalas chat pelanggan","Rapi mengelola data produk"],example:true},
-    {id:10,title:"Kurir Motor",company:"Mitra Ekspedisi (Contoh)",city:"Medan",category:"Gudang & Logistik",type:"Kontrak",salaryMin:3800000,salaryMax:6000000,days:5,tags:["SIM C","Hafal Area","Paket"],desc:"Mengantarkan paket ke pelanggan sesuai rute harian dan memastikan status pengiriman tercatat di aplikasi.",req:["Motor pribadi & SIM C aktif","Menguasai area pengiriman","Jujur dan bertanggung jawab"],example:true},
-    {id:11,title:"Content Creator / Social Media",company:"Brand Lokal (Contoh)",city:"Remote",category:"Penjualan & Marketing",type:"Remote",salaryMin:4500000,salaryMax:6500000,days:5,tags:["Video Pendek","Copywriting","Tren"],desc:"Membuat konten video pendek dan caption untuk media sosial brand, mengikuti tren, dan melaporkan performa konten.",req:["Portofolio konten media sosial","Bisa edit video dasar di HP","Kreatif dan update tren"],example:true},
-    {id:12,title:"Magang Administrasi",company:"Kantor Layanan (Contoh)",city:"Makassar",category:"Admin & Operasional",type:"Magang",salaryMin:1500000,salaryMax:2000000,days:6,tags:["Arsip","Data Entry","Belajar"],desc:"Program magang 3 bulan untuk belajar administrasi kantor: pengarsipan, input data, dan membantu layanan pelanggan.",req:["Mahasiswa aktif / fresh graduate","Bersedia magang minimal 3 bulan","Mau belajar dan proaktif"],example:true}
+  function fetchJson(url){
+    var opts={headers:{"Accept":"application/json"}};
+    var timer=null;
+    if(typeof AbortController!=="undefined"){
+      var controller=new AbortController();
+      opts.signal=controller.signal;
+      timer=setTimeout(function(){controller.abort();},18000);
+    }
+    return fetch(url,opts).then(function(r){
+      if(timer)clearTimeout(timer);
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      return r.json();
+    },function(err){
+      if(timer)clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function fetchFreelanceJobs(){
+    return Promise.all(API_SOURCES.map(function(src){
+      return fetchJson(src.url).then(function(data){
+        return {name:src.name,jobs:src.normalize(data)};
+      }).catch(function(){
+        return {name:src.name,jobs:null};
+      });
+    })).then(function(results){
+      var loaded=[],failed=[],all=[],seen={};
+      results.forEach(function(r){
+        if(r.jobs){
+          loaded.push(r.name);
+          r.jobs.sort(function(a,b){return b.postedAt-a.postedAt;});
+          all=all.concat(r.jobs.slice(0,40));
+        }
+        else failed.push(r.name);
+      });
+      var deduped=all.filter(function(j){
+        var key=(j.title+"|"+j.company).toLowerCase().replace(/[^a-z0-9]+/g," ");
+        if(seen[key])return false;
+        seen[key]=1;return true;
+      });
+      deduped.sort(function(a,b){return b.postedAt-a.postedAt;});
+      return {jobs:deduped.slice(0,90),loadedSources:loaded,failedSources:failed};
+    });
+  }
+  /* API-END */
+
+  var CATEGORY_ICON_RULES=[
+    [/design|media|architecture|creative/i,'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21c-1 0-1.5-1-1-2 .4-.8 1.2-1 2.5-1H17a4 4 0 0 0 4-4"/>'],
+    [/writing|content|copy/i,'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'],
+    [/website|software|programming|devops|data|cyber|ai |engineering/i,'<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>'],
+    [/sales|marketing/i,'<path d="M3 11l18-7-4 16-6-5-3 4z"/><path d="M11 15l10-11"/>'],
+    [/support|customer/i,'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/>'],
+    [/finance|accounting|business|legal|human/i,'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'],
+    [/admin|entry|general|quality/i,'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>']
   ];
+  function iconForCategory(name){
+    for(var i=0;i<CATEGORY_ICON_RULES.length;i++){
+      if(CATEGORY_ICON_RULES[i][0].test(name))return CATEGORY_ICON_RULES[i][1];
+    }
+    return '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>';
+  }
+  function jobCategories(){
+    var counts={};
+    jobs.forEach(function(j){counts[j.category]=(counts[j.category]||0)+1;});
+    return Object.keys(counts).map(function(name){return {name:name,count:counts[name]};})
+      .sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name);});
+  }
 
   var MISSIONS = [
     {key:"profile",points:50,title:"Lengkapi profil",desc:"Isi nama, posisi yang dicari, dan keahlianmu di bagian Profil & CV.",action:"Isi profil",target:"#cv",
@@ -674,7 +841,7 @@
      icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>'},
     {key:"save3",points:30,title:"Simpan 3 lowongan favorit",desc:"Ketuk ikon penanda pada lowongan yang menarik untuk menyimpannya.",action:"Cari lowongan",target:"#lowongan",
      icon:'<path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'},
-    {key:"apply",points:100,title:"Cek kontak lowongan pertama",desc:"Buka detail lowongan dan lihat kontak atau link resmi yang bisa dihubungi. Melamarnya langsung ke perusahaan, bukan lewat form di sini.",action:"Lihat lowongan",target:"#lowongan",
+    {key:"apply",points:100,title:"Cek link resmi lowongan pertama",desc:"Buka detail lowongan freelance dan lihat link resmi sumbernya. Melamar atau mengirim penawaran langsung di situs sumber itu, bukan lewat form di sini.",action:"Lihat lowongan",target:"#lowongan",
      icon:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>'},
     {key:"quiz",points:60,title:"Kuis kesiapan kerja",desc:"Jawab 5 soal singkat seputar melamar & wawancara. Benar minimal 3 untuk lulus.",action:"Mulai kuis",target:null,
      icon:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'}
@@ -704,14 +871,16 @@
   /* ---------------- Helpers ---------------- */
   function $(id){return document.getElementById(id);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-  function fmtRp(n){return "Rp"+Number(n).toLocaleString("id-ID");}
-  function fmtSalary(j){
-    if(!j.salaryMin && !j.salaryMax) return "Gaji nego";
-    function jt(n){var v=n/1000000;return (Math.round(v*10)/10).toString().replace(".",",");}
-    if(j.salaryMin && j.salaryMax && j.salaryMin!==j.salaryMax) return "Rp"+jt(j.salaryMin)+"–"+jt(j.salaryMax)+" jt";
-    return fmtRp(j.salaryMax||j.salaryMin);
+  function fmtSalary(j){return j.salaryText||"Budget tidak dicantumkan";}
+  function postedLabel(j){
+    if(!j.postedAt)return "Baru masuk";
+    var mins=Math.max(0,Math.round((Date.now()-j.postedAt)/60000));
+    if(mins<60)return mins<=1?"Baru saja":mins+" menit lalu";
+    var hours=Math.round(mins/60);
+    if(hours<24)return hours+" jam lalu";
+    var days=Math.round(hours/24);
+    return days===1?"Kemarin":days+" hari lalu";
   }
-  function daysLabel(d){return d===0?"Hari ini":d===1?"Kemarin":d+" hari lalu";}
   var AVATAR_COLORS=["#0b4fce","#ff7a1a","#12805c","#7c3aed","#c2255c","#0e7490","#b45309","#1d4ed8"];
   function avatarColor(seed){var h=0;for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;return AVATAR_COLORS[h%AVATAR_COLORS.length];}
   function icon(paths,size){return '<svg width="'+(size||20)+'" height="'+(size||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';}
@@ -793,13 +962,12 @@
   function refreshFilterOptions(){
     fillSelect($("heroCity"),cities(),true);
     fillSelect($("fCity"),cities(),true);
-    fillSelect($("fCategory"),CATEGORIES.map(function(c){return c.name;}),true);
-    $("jCategory").innerHTML=CATEGORIES.map(function(c){return '<option>'+esc(c.name)+'</option>';}).join("");
-    $("statJobs").textContent=jobs.length;
-    $("statCities").textContent=cities().length;
+    fillSelect($("fCategory"),jobCategories().map(function(c){return c.name;}),true);
+    $("statJobs").textContent=jobs.length||"–";
+    $("statSources").textContent=API_SOURCES.length;
     var sug={},sugList=[];
     jobs.forEach(function(j){
-      [j.title,j.city,j.category].concat(j.tags||[]).forEach(function(v){
+      [j.title,j.city,j.category,j.source].concat(j.tags||[]).forEach(function(v){
         if(v&&!sug[v]){sug[v]=1;sugList.push(v);}
       });
     });
@@ -809,11 +977,15 @@
   }
   function renderCategories(){
     var active=$("fCategory").value;
-    $("catGrid").innerHTML=CATEGORIES.map(function(c){
-      var n=jobs.filter(function(j){return j.category===c.name;}).length;
+    var cats=jobCategories().slice(0,8);
+    if(!cats.length){
+      $("catGrid").innerHTML='<p style="color:var(--muted)">'+(apiState.loading?"Memuat kategori dari API…":"Kategori akan muncul setelah data API termuat.")+'</p>';
+      return;
+    }
+    $("catGrid").innerHTML=cats.map(function(c){
       return '<button type="button" class="cat-card'+(active===c.name?" active":"")+'" data-cat="'+esc(c.name)+'">'
-        +'<span class="cat-icon">'+icon(c.icon,22)+'</span>'
-        +'<span><b>'+esc(c.name)+'</b><br><small>'+n+' lowongan</small></span></button>';
+        +'<span class="cat-icon">'+icon(iconForCategory(c.name),22)+'</span>'
+        +'<span><b>'+esc(c.name)+'</b><br><small>'+c.count+' lowongan freelance</small></span></button>';
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(btn){
       btn.addEventListener("click",function(){
@@ -828,11 +1000,13 @@
   /* ---------------- Daftar lowongan ---------------- */
   var SEARCH_STOPWORDS={kerja:1,pekerjaan:1,lowongan:1,loker:1,cari:1,mencari:1,di:1,dan:1,untuk:1,yang:1,area:1,kota:1,posisi:1,job:1,jobs:1,vacancy:1,terbaru:1};
   var SEARCH_SYNONYMS={
-    wfh:["remote"],daring:["remote"],cs:["customer"],
-    sopir:["kurir"],driver:["kurir"],spg:["sales"],spb:["sales"],
-    akuntansi:["keuangan","accounting"],accounting:["keuangan"],
-    programmer:["developer","teknologi"],it:["teknologi","developer"],
-    marketing:["penjualan"],salesman:["sales"],gudang:["logistik"]
+    wfh:["remote"],daring:["remote"],freelance:["freelance"],proyek:["project","freelance"],
+    desain:["design"],desainer:["design","designer"],logo:["design"],
+    menulis:["writing","writer"],penulis:["writing","writer"],artikel:["writing","content"],
+    pemrograman:["programming","software","developer"],programming:["programming","software","developer"],design:["design","designer"],writing:["writing","writer"],programmer:["programming","developer","software"],
+    it:["software","programming"],video:["video","media"],edit:["editing","video"],
+    admin:["admin","data"],cs:["customer","support"],
+    akuntansi:["accounting","finance"],marketing:["marketing","sales"],pemasaran:["marketing","sales"]
   };
   function normalizeText(t){
     return String(t==null?"":t).toLowerCase()
@@ -845,9 +1019,8 @@
     });
   }
   function jobHaystack(j){
-    return normalizeText([j.title,j.company,j.city,j.category,j.type,j.contact,j.source,j.sourceUrl,j.applyUrl,j.url,
-      (j.tags||[]).join(" "),j.desc,(j.req||[]).join(" "),
-      j.salaryMin,j.salaryMax].join(" "));
+    return normalizeText(["freelance remote",j.title,j.company,j.city,j.locationRaw,j.category,j.type,j.source,
+      (j.tags||[]).join(" "),j.desc,(j.req||[]).join(" "),j.salaryText].join(" "));
   }
   function tokenMatches(token,hayWords){
     var candidates=[token].concat(SEARCH_SYNONYMS[token]||[]);
@@ -871,102 +1044,94 @@
     var list=jobs.filter(function(j){
       if(city&&j.city!==city)return false;
       if(cat&&j.category!==cat)return false;
-      if(type&&j.type!==type)return false;
+      if(type&&j.typeKey!==type)return false;
       if(tokens.length){
         var hayWords=jobHaystack(j).split(" ");
         if(!tokens.every(function(t){return tokenMatches(t,hayWords);}))return false;
       }
       return true;
     });
-    list.sort(function(a,b){return sort==="salary"?(b.salaryMax-a.salaryMax):(a.days-b.days||b.id-a.id);});
+    list.sort(function(a,b){return sort==="salary"?(b.salarySort-a.salarySort):(b.postedAt-a.postedAt);});
     return list;
   }
-  /* Kontak yang bisa dihubungi, sesuai data lowongannya:
-     lowongan dari API memakai link resmi sumbernya (url/applyUrl/sourceUrl),
-     lowongan yang dipasang di sini memakai kontak yang diisi perusahaan.
-     Lowongan contoh tidak punya kontak asli -> tidak ada tombol kirim. */
-  function contactInfo(j){
-    var raw=String(j.contact||j.contactUrl||j.applyUrl||j.sourceUrl||j.url||"").trim();
-    if(!raw)return null;
-    var source=String(j.source||"").trim();
-    var href="",kind="Kontak perusahaan";
-    if(/^https?:\/\//i.test(raw)){
-      href=raw;
-      kind=source?("Link resmi dari "+source):"Link lamaran resmi";
-    }else if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)){
-      href="mailto:"+raw;kind="Email perusahaan";
-    }else{
-      var digits=raw.replace(/[^\d]/g,"");
-      if(digits.length>=9){
-        var wa=digits.charAt(0)==="0"?("62"+digits.slice(1)):digits;
-        href="https://wa.me/"+wa;kind="WhatsApp perusahaan";
-      }
-    }
-    return {raw:raw,href:href,kind:kind,source:source};
-  }
-  function contactButton(c){
-    if(!c||!c.href)return "";
-    var label=c.href.indexOf("mailto:")===0?"Email perusahaan"
-      :c.href.indexOf("https://wa.me/")===0?"Chat WhatsApp perusahaan"
-      :"Hubungi / lamar di situs resmi \u2197";
-    var ext=c.href.indexOf("http")===0?' target="_blank" rel="noopener noreferrer"':"";
-    return '<div class="btn-row"><a class="btn btn-orange" style="flex:1" href="'+esc(c.href)+'"'+ext+'>'+label+'</a></div>';
+  /* Melamarnya selalu lewat link resmi sumber API-nya, bukan form di sini. */
+  function sourceButton(j){
+    var label=j.source==="Freelancer.com"
+      ? "Lihat proyek & kirim penawaran di Freelancer.com \u2197"
+      : "Lamar di situs resmi "+j.source+" \u2197";
+    return '<div class="btn-row"><a class="btn btn-orange" style="flex:1" href="'+esc(j.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></div>';
   }
   function jobCard(j){
     var saved=!!state.saved[j.id];
     var tokens=queryTokens($("fKeyword").value);
-    var c=contactInfo(j);
-    var contactLine=c
-      ? '<p class="job-contact">'+icon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',15)
-        +'<span>'+esc(c.kind)+': '+esc(c.raw)+'</span></p>'
-      : '<p class="job-contact">'+icon('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',15)
-        +'<span>'+(j.example?"Contoh \u2014 tanpa kontak asli":"Kontak belum dicantumkan")+'</span></p>';
+    var sourceLine='<p class="job-contact">'+icon('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',15)
+      +'<span>Sumber: '+esc(j.source)+(j.bidCount?' · '+j.bidCount+' penawaran masuk':"")+'</span></p>';
     return '<article class="job-card">'
       +'<div class="job-top">'
-      +'<span class="job-avatar" style="background:'+avatarColor(j.company)+'">'+esc(j.company.charAt(0).toUpperCase())+'</span>'
+      +'<span class="job-avatar" style="background:'+avatarColor(j.company+j.category)+'">'+esc((j.company||"F").charAt(0).toUpperCase())+'</span>'
       +'<div><h3>'+highlight(j.title,tokens)+'</h3><p class="job-company">'+highlight(j.company,tokens)+'</p></div>'
-      +'<button type="button" class="save-btn'+(saved?" saved":"")+'" data-save="'+j.id+'" aria-label="'+(saved?"Hapus dari simpanan":"Simpan lowongan")+'" aria-pressed="'+saved+'">'
+      +'<button type="button" class="save-btn'+(saved?" saved":"")+'" data-save="'+esc(j.id)+'" aria-label="'+(saved?"Hapus dari simpanan":"Simpan lowongan")+'" aria-pressed="'+saved+'">'
       +'<svg width="18" height="18" viewBox="0 0 24 24" fill="'+(saved?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>'
       +'</div>'
       +'<div class="job-meta">'
       +'<span>'+icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',15)+esc(j.city)+'</span>'
       +'<span>'+icon('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',15)+esc(j.type)+'</span>'
-      +'<span>'+icon('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',15)+daysLabel(j.days)+'</span>'
+      +'<span>'+icon('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',15)+postedLabel(j)+'</span>'
       +'</div>'
       +'<div class="job-tags">'
-      +(j.example?'<span class="tag orange">Contoh</span>':'<span class="tag orange">Baru dipasang</span>')
-      +(j.source?'<span class="tag">Sumber: '+esc(j.source)+'</span>':"")
-      +(j.tags||[]).slice(0,3).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")
+      +'<span class="tag orange">Freelance</span>'
+      +'<span class="tag">'+esc(j.category)+'</span>'
+      +(j.tags||[]).slice(0,2).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")
       +'</div>'
-      +contactLine
-      +'<div class="job-foot"><span class="salary">'+fmtSalary(j)+'<small>per bulan</small></span>'
-      +'<button type="button" class="btn btn-orange" style="padding:10px 16px" data-open="'+j.id+'">Lihat detail &amp; kontak</button>'
+      +sourceLine
+      +'<div class="job-foot"><span class="salary">'+esc(fmtSalary(j))+'<small>'+esc(j.salaryNote)+'</small></span>'
+      +'<button type="button" class="btn btn-orange" style="padding:10px 16px" data-open="'+esc(j.id)+'">Lihat detail</button>'
       +'</div></article>';
   }
   function renderJobs(){
+    var kw=$("fKeyword").value.trim(), city=$("fCity").value;
+    $("heroClear").hidden=!$("heroKeyword").value;
+    $("fClear").hidden=!$("fKeyword").value;
+    renderCategories();
+
+    if(apiState.loading){
+      $("jobGrid").style.display="";
+      $("jobGrid").innerHTML='<div class="loading-row" style="grid-column:1/-1"><span class="spinner" aria-hidden="true"></span> Memuat lowongan freelance dari API…</div>';
+      $("jobEmpty").hidden=true;
+      $("resultInfo").innerHTML="Memuat dari Freelancer.com, RemoteJobs.org &amp; Remotive…";
+      return;
+    }
+    if(apiState.error && !jobs.length){
+      $("jobGrid").innerHTML="";$("jobGrid").style.display="none";
+      $("jobEmpty").hidden=false;
+      $("emptyTitle").textContent="Koneksi ke API lagi bermasalah";
+      $("emptyText").textContent="Lowongan freelance belum bisa dimuat dari sumbernya. Periksa koneksimu, lalu coba lagi.";
+      $("emptyReset").hidden=true;$("emptyRetry").hidden=false;
+      $("resultInfo").innerHTML="Belum ada lowongan yang termuat.";
+      return;
+    }
+
     var list=filteredJobs();
     $("jobGrid").innerHTML=list.map(jobCard).join("");
     $("jobEmpty").hidden=list.length>0;
     $("jobGrid").style.display=list.length?"":"none";
-    var kw=$("fKeyword").value.trim(), city=$("fCity").value;
+    $("emptyTitle").textContent="Tidak ada lowongan yang cocok";
+    $("emptyReset").hidden=false;$("emptyRetry").hidden=true;
     $("resultInfo").innerHTML=(kw
-      ? "Hasil pencarian \u201c<b>"+esc(kw)+"</b>\u201d: <b>"+list.length+"</b> dari <b>"+jobs.length+"</b> lowongan"
-      : "Menampilkan <b>"+list.length+"</b> dari <b>"+jobs.length+"</b> lowongan");
+      ? "Hasil pencarian \u201c<b>"+esc(kw)+"</b>\u201d: <b>"+list.length+"</b> dari <b>"+jobs.length+"</b> lowongan freelance"
+      : "Menampilkan <b>"+list.length+"</b> dari <b>"+jobs.length+"</b> lowongan freelance");
     $("emptyText").textContent=kw
-      ? "Tidak ada lowongan untuk \u201c"+kw+"\u201d. Coba kata yang lebih umum, misalnya \u201cadmin\u201d, \u201cgudang\u201d, atau \u201cremote\u201d."
+      ? "Tidak ada lowongan freelance untuk \u201c"+kw+"\u201d. Coba kata yang lebih umum, misalnya \u201cdesign\u201d, \u201cwriting\u201d, atau \u201cvideo\u201d."
       : "Coba longgarkan filter atau gunakan kata kunci lain.";
-    $("heroClear").hidden=!$("heroKeyword").value;
-    $("fClear").hidden=!$("fKeyword").value;
     var status=$("heroSearchStatus");
     if(kw||city){
       status.hidden=false;
       status.textContent=list.length
-        ? list.length+" lowongan cocok"+(kw?" untuk \u201c"+kw+"\u201d":"")+(city?" di "+city:"")+" \u2014 ketuk Cari untuk melihatnya."
-        : "Tidak ada lowongan yang cocok"+(kw?" untuk \u201c"+kw+"\u201d":"")+(city?" di "+city:"")+". Coba kata kunci lain.";
+        ? list.length+" lowongan freelance cocok"+(kw?" untuk \u201c"+kw+"\u201d":"")+(city?" di "+city:"")+" \u2014 ketuk Cari untuk melihatnya."
+        : "Tidak ada lowongan freelance yang cocok"+(kw?" untuk \u201c"+kw+"\u201d":"")+(city?" di "+city:"")+". Coba kata kunci lain.";
     }else{
       status.hidden=true;status.textContent="";
     }
-    renderCategories();
     Array.prototype.forEach.call(document.querySelectorAll("[data-save]"),function(btn){
       btn.addEventListener("click",function(){
         var id=btn.getAttribute("data-save");
@@ -977,7 +1142,28 @@
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(btn){
-      btn.addEventListener("click",function(){openJob(Number(btn.getAttribute("data-open")));});
+      btn.addEventListener("click",function(){openJob(btn.getAttribute("data-open"));});
+    });
+  }
+  function loadJobs(){
+    apiState.loading=true;apiState.error=false;
+    $("apiStatus").textContent="Memuat lowongan freelance dari API…";
+    $("refreshJobs").disabled=true;
+    renderJobs();
+    fetchFreelanceJobs().then(function(result){
+      jobs=result.jobs;
+      apiState.loading=false;
+      apiState.loadedSources=result.loadedSources;
+      apiState.failedSources=result.failedSources;
+      apiState.error=!result.loadedSources.length;
+      $("refreshJobs").disabled=false;
+      $("apiStatus").innerHTML=apiState.error
+        ? "<strong>Gagal memuat dari API.</strong> Coba tombol Perbarui sebentar lagi."
+        : "<strong>"+jobs.length+" lowongan freelance</strong> dari "+esc(result.loadedSources.join(", "))+"."
+          +(result.failedSources.length?" ("+esc(result.failedSources.join(", "))+" lagi tidak bisa dihubungi.)":"")
+          +" Lamar lewat link resmi di detail tiap lowongan.";
+      refreshFilterOptions();
+      renderJobs();
     });
   }
   function resetFilters(){
@@ -1010,6 +1196,8 @@
   $("heroClear").addEventListener("click",function(){clearKeyword("heroKeyword");});
   $("fClear").addEventListener("click",function(){clearKeyword("fKeyword");});
   $("resetFilter").addEventListener("click",resetFilters);
+  $("refreshJobs").addEventListener("click",loadJobs);
+  $("emptyRetry").addEventListener("click",loadJobs);
   $("emptyReset").addEventListener("click",resetFilters);
   $("heroSearch").addEventListener("submit",function(e){
     e.preventDefault();
@@ -1048,31 +1236,28 @@
     var j=null;for(var i=0;i<jobs.length;i++)if(jobs[i].id===id)j=jobs[i];
     if(!j)return;
     currentJob=j;
-    var c=contactInfo(j);
-    var contactBox=c
-      ? '<div class="contact-box"><h4>Kontak yang bisa dihubungi</h4>'
-        +'<p>Perusahaan: <span class="contact-value">'+esc(j.company)+'</span></p>'
-        +'<p>'+esc(c.kind)+': <span class="contact-value">'+esc(c.raw)+'</span></p>'
-        +(c.source?'<p>Sumber lowongan: <span class="contact-value">'+esc(c.source)+'</span></p>':"")
-        +contactButton(c)
-        +'<p class="hint">Melamarnya langsung lewat kontak/link resmi di atas ya.</p></div>'
-      : '<div class="contact-box"><h4>Kontak yang bisa dihubungi</h4>'
-        +'<p>Lowongan contoh ini tidak punya perusahaan dan kontak asli, jadi tidak ada yang bisa dihubungi untuk lowongan ini.</p></div>';
+    var contactBox='<div class="contact-box"><h4>Lamar lewat sumber resmi</h4>'
+      +'<p>Perusahaan / klien: <span class="contact-value">'+esc(j.company)+'</span></p>'
+      +'<p>Sumber API: <span class="contact-value">'+esc(j.source)+'</span></p>'
+      +'<p>Link resmi: <span class="contact-value">'+esc(j.url)+'</span></p>'
+      +sourceButton(j)
+      +'<p class="hint">Melamar atau mengirim penawaran langsung di situs sumbernya ya. Jangan pernah membayar biaya untuk mendapatkan proyek.</p></div>';
     $("modalBody").innerHTML=
       '<div class="modal-head">'
-      +'<span class="job-avatar" style="background:'+avatarColor(j.company)+'">'+esc(j.company.charAt(0).toUpperCase())+'</span>'
+      +'<span class="job-avatar" style="background:'+avatarColor(j.company+j.category)+'">'+esc((j.company||"F").charAt(0).toUpperCase())+'</span>'
       +'<div><h2 id="modalTitle">'+esc(j.title)+'</h2><p style="color:var(--muted)">'+esc(j.company)+'</p></div>'
       +'<button class="modal-close" type="button" id="modalClose" aria-label="Tutup detail">'
       +'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
       +'</div>'
       +'<div class="job-tags">'
-      +(j.example?'<span class="tag orange">Contoh lowongan</span>':'<span class="tag orange">Baru dipasang</span>')
-      +(j.source?'<span class="tag">Sumber: '+esc(j.source)+'</span>':"")
+      +'<span class="tag orange">Freelance</span>'
+      +'<span class="tag">Sumber: '+esc(j.source)+'</span>'
       +'<span class="tag">'+esc(j.city)+'</span><span class="tag">'+esc(j.type)+'</span>'
-      +'<span class="tag">'+esc(j.category)+'</span><span class="tag">'+fmtSalary(j)+' / bulan</span>'
-      +'<span class="tag">Diposting '+daysLabel(j.days).toLowerCase()+'</span></div>'
-      +'<h4>Deskripsi pekerjaan</h4><p class="desc">'+esc(j.desc)+'</p>'
-      +(j.req&&j.req.length?'<h4>Persyaratan</h4><ul>'+j.req.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>':"")
+      +'<span class="tag">'+esc(j.category)+'</span><span class="tag">'+esc(fmtSalary(j))+' · '+esc(j.salaryNote)+'</span>'
+      +(j.bidCount?'<span class="tag">'+j.bidCount+' penawaran masuk</span>':"")
+      +'<span class="tag">Diposting '+postedLabel(j).toLowerCase()+'</span></div>'
+      +'<h4>Deskripsi pekerjaan</h4><p class="desc" style="white-space:pre-wrap">'+esc(j.desc||"Deskripsi lengkap ada di halaman resmi sumbernya.")+'</p>'
+      +(j.req&&j.req.length?'<h4>Keahlian yang diminta</h4><ul>'+j.req.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>':"")
       +contactBox;
     openModal("jobModal");
     $("modalClose").addEventListener("click",function(){closeModal("jobModal");});
@@ -1158,35 +1343,12 @@
     }
   });
 
-  /* ---------------- Pasang lowongan ---------------- */
-  $("postForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var title=$("jTitle").value.trim(), company=$("jCompany").value.trim(),
-        city=$("jCity").value.trim(), desc=$("jDesc").value.trim(),
-        contact=$("jContact").value.trim();
-    if(!title||!company||!city||!desc||!contact){toast("Lengkapi judul, perusahaan, kota, kontak, dan deskripsi dulu ya.");return;}
-    if(!contactInfo({contact:contact}).href){toast("Kontaknya isi email, nomor WhatsApp, atau link https yang valid ya.");return;}
-    var salary=parseInt(($("jSalary").value||"").replace(/[^\d]/g,""),10)||0;
-    var maxId=jobs.reduce(function(m,j){return Math.max(m,j.id);},0);
-    jobs.unshift({
-      id:maxId+1,title:title,company:company,city:city,
-      category:$("jCategory").value,type:$("jType").value,
-      salaryMin:salary,salaryMax:salary,days:0,tags:[$("jCategory").value.split(" ")[0]],
-      desc:desc,req:[],example:false,contact:contact
-    });
-    e.target.reset();
-    refreshFilterOptions();
-    resetFilters();
-    toast("Lowongan “"+title+"” berhasil dipasang!");
-    document.getElementById("lowongan").scrollIntoView({behavior:"smooth"});
-  });
-
   /* ---------------- Init ---------------- */
   $("year").textContent=new Date().getFullYear();
   refreshFilterOptions();
-  renderJobs();
   renderPoints();
   renderMissions();
+  loadJobs();
 })();
 </script>
 </body>
