@@ -109,6 +109,14 @@
   .search-card .sel{flex:1 1 140px}
   .search-card .input{border-color:transparent;background:var(--surface-2)}
   .search-card .btn{flex:0 0 auto;padding:12px 26px}
+  .search-field{position:relative}
+  .search-field .input{padding-right:44px}
+  .clear-search{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:34px;border:0;border-radius:9px;background:transparent;color:var(--muted);display:grid;place-items:center}
+  .clear-search:hover{background:var(--blue-soft);color:var(--blue)}
+  .clear-search[hidden]{display:none}
+  .search-status{margin-top:12px;font-size:14.5px;font-weight:700;color:#ffe1c7}
+  .search-status[hidden]{display:none}
+  mark{background:var(--orange-soft);color:inherit;border-radius:4px;padding:0 2px}
   .hero-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center;font-size:14px;color:#c9dbfb}
   .chip{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:36px}
   .chip:hover{background:rgba(255,255,255,.24)}
@@ -292,9 +300,8 @@
       </span>
       <span>Loker<em>Ku</em></span>
     </a>
-    <span style="font-size:12px;color:#5b6b82;white-space:nowrap">oleh <strong style="color:#0b5ed7">Bintang Scholz</strong></span>
     <nav class="nav-links" aria-label="Navigasi utama">
-      <a href="#remote">Lowongan Asli</a>
+      <a href="#lowongan">Lowongan</a>
       <a href="#misi">Misi Karier</a>
       <a href="#cv">Profil &amp; CV</a>
       <a href="#pasang">Pasang Lowongan</a>
@@ -314,9 +321,12 @@
       <h1>Cari kerja lebih cepat, <span class="hl">mulai dari sini.</span></h1>
       <p class="hero-sub">Temukan lowongan berdasarkan kota dan kategori, lamar langsung, lalu selesaikan Misi Karier untuk mengumpulkan poin dan lencana kesiapan kerja.</p>
       <form class="search-card" id="heroSearch" role="search">
-        <div class="grow">
+        <div class="grow search-field">
           <label class="sr-only" for="heroKeyword" style="position:absolute;left:-9999px">Kata kunci pekerjaan</label>
-          <input class="input" id="heroKeyword" type="search" placeholder="Posisi, perusahaan, atau keahlian…" autocomplete="off">
+          <input class="input" id="heroKeyword" type="search" placeholder="Posisi, perusahaan, atau keahlian…" autocomplete="off" list="searchSuggestions">
+          <button class="clear-search" type="button" id="heroClear" aria-label="Hapus kata kunci pencarian" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
         <div class="sel">
           <label for="heroCity" style="position:absolute;left:-9999px">Kota</label>
@@ -327,6 +337,8 @@
           Cari
         </button>
       </form>
+      <datalist id="searchSuggestions"></datalist>
+      <p class="search-status" id="heroSearchStatus" role="status" aria-live="polite" hidden></p>
       <div class="hero-quick">
         <span>Populer:</span>
         <button class="chip" type="button" data-quick="Admin">Admin</button>
@@ -335,7 +347,7 @@
         <button class="chip" type="button" data-quick="Remote">Remote</button>
       </div>
       <div class="hero-stats">
-        <div><b id="statJobs">–</b><small>lowongan remote asli (live)</small></div>
+        <div><b id="statJobs">–</b><small>lowongan ditampilkan</small></div>
         <div><b id="statCities">–</b><small>kota + remote</small></div>
         <div><b>320</b><small>poin misi bisa dikumpulkan</small></div>
       </div>
@@ -364,57 +376,10 @@
   </div>
 </section>
 
-<!-- ================= SPONSOR / IKLAN ================= -->
-<section aria-label="Sponsor" style="max-width:1100px;margin:28px auto 0;padding:0 20px">
-  <div style="border:1px solid #dbe4f0;border-radius:16px;padding:18px 16px;text-align:center;background:#f6f9ff">
-    <p style="margin:0 0 12px;font-size:11px;letter-spacing:2px;color:#7a8aa0;text-transform:uppercase">Iklan &bull; Sponsor</p>
-    <div style="display:flex;justify-content:center">
-      <div>
-        <script>
-          atOptions = {
-            'key' : 'dec92f7efc46c340c7cae80e13ad1e9a',
-            'format' : 'iframe',
-            'height' : 250,
-            'width' : 300,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://carwheelcn.com/22/dec92f7efc46c340c7cae80e13ad1e9a"></script>
-      </div>
-    </div>
-    <p style="margin:14px 0 10px;font-size:13px;color:#5b6b82">Mau lihat penawaran dari sponsor kami? Tombol di bawah ini adalah iklan dan akan membuka halaman sponsor di tab baru.</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <a href="https://asiafilm.org/4/7ff606158ca105b26cf0b7dfb277ec90" target="_blank" rel="sponsored noopener" style="display:inline-block;background:#ff7a00;color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none">Penawaran Sponsor 1</a>
-      <a href="https://apiguinee.org/4/dd7c9aa3f6661c56cf5c75a2836a9617" target="_blank" rel="sponsored noopener" style="display:inline-block;background:#0b5ed7;color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none">Penawaran Sponsor 2</a>
-    </div>
-  </div>
-</section>
-
 <main class="wrap">
 
-  <!-- ================= LOWONGAN REMOTE LIVE (API REMOTIVE) ================= -->
-  <section class="section" id="remote" aria-labelledby="remoteTitle">
-    <div class="section-head">
-      <div>
-        <h2 id="remoteTitle">Lowongan remote <span class="accent">asli &amp; otomatis</span></h2>
-        <p>Daftar ini ditarik otomatis setiap halaman dibuka dari 4 API lowongan publik: <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">RemoteOK</a>, dan <a href="https://www.arbeitnow.com" target="_blank" rel="noopener">Arbeitnow</a>. Semua lowongan beneran dari perusahaan; tombol lamarnya menuju halaman resmi lowongannya di situs sumber. Umumnya berbahasa Inggris &amp; gaji dalam USD/EUR.</p>
-      </div>
-    </div>
-    <style>
-      .rjob{background:#fff;border:1px solid #dbe4f0;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
-      .rjob h3{margin:0;font-size:17px}
-      .rjob .co{color:#0b5ed7;font-weight:700}
-      .rjob .meta{color:#5b6b82;font-size:13px}
-      .rjob .sal{color:#1c7c43;font-weight:700;font-size:14px}
-      .rjob a.apply{margin-top:auto;display:inline-block;background:#ff7a00;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;text-align:center}
-    </style>
-    <div class="job-grid" id="remoteGrid"><p id="remoteStatus">Memuat lowongan remote terbaru…</p></div>
-    <p class="meta" style="color:#5b6b82;font-size:12px;margin-top:10px">Sumber data: Remotive, Jobicy, RemoteOK, Arbeitnow — ditarik otomatis saat halaman dibuka. <span id="remoteCount"></span></p>
-  </section>
-
-
   <!-- ================= KATEGORI ================= -->
-  <section class="section" aria-labelledby="katTitle" style="display:none" aria-hidden="true">
+  <section class="section" aria-labelledby="katTitle">
     <div class="section-head">
       <div>
         <h2 id="katTitle">Jelajahi berdasarkan <span class="accent">kategori</span></h2>
@@ -425,7 +390,7 @@
   </section>
 
   <!-- ================= LOWONGAN ================= -->
-  <section class="section" id="lowongan" aria-labelledby="jobTitle" style="display:none" aria-hidden="true">
+  <section class="section" id="lowongan" aria-labelledby="jobTitle">
     <div class="section-head">
       <div>
         <h2 id="jobTitle">Lowongan <span class="accent">terbaru</span></h2>
@@ -434,7 +399,12 @@
     </div>
 
     <div class="filter-bar">
-      <div class="grow"><input class="input" id="fKeyword" type="search" placeholder="Cari posisi / perusahaan / keahlian…" aria-label="Kata kunci"></div>
+      <div class="grow search-field">
+        <input class="input" id="fKeyword" type="search" placeholder="Cari posisi / perusahaan / keahlian…" aria-label="Kata kunci" autocomplete="off" list="searchSuggestions">
+        <button class="clear-search" type="button" id="fClear" aria-label="Hapus kata kunci pencarian" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
       <div class="sel"><select class="input" id="fCity" aria-label="Kota"><option value="">Semua kota</option></select></div>
       <div class="sel"><select class="input" id="fCategory" aria-label="Kategori"><option value="">Semua kategori</option></select></div>
       <div class="sel">
@@ -461,7 +431,7 @@
     <div class="job-grid" id="jobGrid"></div>
     <div class="empty" id="jobEmpty" hidden>
       <h3>Tidak ada lowongan yang cocok</h3>
-      <p>Coba longgarkan filter atau gunakan kata kunci lain.</p>
+      <p id="emptyText">Coba longgarkan filter atau gunakan kata kunci lain.</p>
       <div class="btn-row" style="justify-content:center"><button class="btn btn-orange" type="button" id="emptyReset">Tampilkan semua lowongan</button></div>
     </div>
   </section>
@@ -839,6 +809,15 @@
     $("jCategory").innerHTML=CATEGORIES.map(function(c){return '<option>'+esc(c.name)+'</option>';}).join("");
     $("statJobs").textContent=jobs.length;
     $("statCities").textContent=cities().length;
+    var sug={},sugList=[];
+    jobs.forEach(function(j){
+      [j.title,j.city,j.category].concat(j.tags||[]).forEach(function(v){
+        if(v&&!sug[v]){sug[v]=1;sugList.push(v);}
+      });
+    });
+    $("searchSuggestions").innerHTML=sugList.sort().map(function(v){
+      return '<option value="'+esc(v)+'"></option>';
+    }).join("");
   }
   function renderCategories(){
     var active=$("fCategory").value;
@@ -859,16 +838,55 @@
   }
 
   /* ---------------- Daftar lowongan ---------------- */
+  var SEARCH_STOPWORDS={kerja:1,pekerjaan:1,lowongan:1,loker:1,cari:1,mencari:1,di:1,dan:1,untuk:1,yang:1,area:1,kota:1,posisi:1,job:1,jobs:1,vacancy:1,terbaru:1};
+  var SEARCH_SYNONYMS={
+    wfh:["remote"],daring:["remote"],cs:["customer"],
+    sopir:["kurir"],driver:["kurir"],spg:["sales"],spb:["sales"],
+    akuntansi:["keuangan","accounting"],accounting:["keuangan"],
+    programmer:["developer","teknologi"],it:["teknologi","developer"],
+    marketing:["penjualan"],salesman:["sales"],gudang:["logistik"]
+  };
+  function normalizeText(t){
+    return String(t==null?"":t).toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^a-z0-9]+/g," ").trim();
+  }
+  function queryTokens(kw){
+    return normalizeText(kw).split(" ").filter(function(w){
+      return w && !SEARCH_STOPWORDS[w];
+    });
+  }
+  function jobHaystack(j){
+    return normalizeText([j.title,j.company,j.city,j.category,j.type,
+      (j.tags||[]).join(" "),j.desc,(j.req||[]).join(" "),
+      j.salaryMin,j.salaryMax].join(" "));
+  }
+  function tokenMatches(token,hayWords){
+    var candidates=[token].concat(SEARCH_SYNONYMS[token]||[]);
+    return candidates.some(function(c){
+      return hayWords.some(function(w){return w===c||(c.length>=3&&w.indexOf(c)===0);});
+    });
+  }
+  function highlight(text,tokens){
+    if(!tokens.length)return esc(text);
+    return String(text).split(/(\s+)/).map(function(part){
+      var w=normalizeText(part);
+      var hit=w&&tokens.some(function(t){
+        return [t].concat(SEARCH_SYNONYMS[t]||[]).some(function(c){return w===c||(c.length>=3&&w.indexOf(c)===0);});
+      });
+      return hit?"<mark>"+esc(part)+"</mark>":esc(part);
+    }).join("");
+  }
   function filteredJobs(){
-    var kw=$("fKeyword").value.trim().toLowerCase();
+    var tokens=queryTokens($("fKeyword").value);
     var city=$("fCity").value, cat=$("fCategory").value, type=$("fType").value, sort=$("fSort").value;
     var list=jobs.filter(function(j){
       if(city&&j.city!==city)return false;
       if(cat&&j.category!==cat)return false;
       if(type&&j.type!==type)return false;
-      if(kw){
-        var hay=(j.title+" "+j.company+" "+j.city+" "+j.category+" "+(j.tags||[]).join(" ")).toLowerCase();
-        if(hay.indexOf(kw)===-1)return false;
+      if(tokens.length){
+        var hayWords=jobHaystack(j).split(" ");
+        if(!tokens.every(function(t){return tokenMatches(t,hayWords);}))return false;
       }
       return true;
     });
@@ -877,10 +895,11 @@
   }
   function jobCard(j){
     var saved=!!state.saved[j.id], applied=!!state.applied[j.id];
+    var tokens=queryTokens($("fKeyword").value);
     return '<article class="job-card">'
       +'<div class="job-top">'
       +'<span class="job-avatar" style="background:'+avatarColor(j.company)+'">'+esc(j.company.charAt(0).toUpperCase())+'</span>'
-      +'<div><h3>'+esc(j.title)+'</h3><p class="job-company">'+esc(j.company)+'</p></div>'
+      +'<div><h3>'+highlight(j.title,tokens)+'</h3><p class="job-company">'+highlight(j.company,tokens)+'</p></div>'
       +'<button type="button" class="save-btn'+(saved?" saved":"")+'" data-save="'+j.id+'" aria-label="'+(saved?"Hapus dari simpanan":"Simpan lowongan")+'" aria-pressed="'+saved+'">'
       +'<svg width="18" height="18" viewBox="0 0 24 24" fill="'+(saved?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>'
       +'</div>'
@@ -902,7 +921,24 @@
     $("jobGrid").innerHTML=list.map(jobCard).join("");
     $("jobEmpty").hidden=list.length>0;
     $("jobGrid").style.display=list.length?"":"none";
-    $("resultInfo").innerHTML="Menampilkan <b>"+list.length+"</b> dari <b>"+jobs.length+"</b> lowongan";
+    var kw=$("fKeyword").value.trim(), city=$("fCity").value;
+    $("resultInfo").innerHTML=(kw
+      ? "Hasil pencarian \u201c<b>"+esc(kw)+"</b>\u201d: <b>"+list.length+"</b> dari <b>"+jobs.length+"</b> lowongan"
+      : "Menampilkan <b>"+list.length+"</b> dari <b>"+jobs.length+"</b> lowongan");
+    $("emptyText").textContent=kw
+      ? "Tidak ada lowongan untuk \u201c"+kw+"\u201d. Coba kata yang lebih umum, misalnya \u201cadmin\u201d, \u201cgudang\u201d, atau \u201cremote\u201d."
+      : "Coba longgarkan filter atau gunakan kata kunci lain.";
+    $("heroClear").hidden=!$("heroKeyword").value;
+    $("fClear").hidden=!$("fKeyword").value;
+    var status=$("heroSearchStatus");
+    if(kw||city){
+      status.hidden=false;
+      status.textContent=list.length
+        ? list.length+" lowongan cocok"+(kw?" untuk \u201c"+kw+"\u201d":"")+(city?" di "+city:"")+" \u2014 ketuk Cari untuk melihatnya."
+        : "Tidak ada lowongan yang cocok"+(kw?" untuk \u201c"+kw+"\u201d":"")+(city?" di "+city:"")+". Coba kata kunci lain.";
+    }else{
+      status.hidden=true;status.textContent="";
+    }
     renderCategories();
     Array.prototype.forEach.call(document.querySelectorAll("[data-save]"),function(btn){
       btn.addEventListener("click",function(){
@@ -923,10 +959,29 @@
     $("fCategory").value="";$("fType").value="";$("fSort").value="new";
     renderJobs();
   }
-  ["fKeyword","fCity","fCategory","fType","fSort"].forEach(function(id){
+  ["fCategory","fType","fSort"].forEach(function(id){
     $(id).addEventListener("input",renderJobs);
     $(id).addEventListener("change",renderJobs);
   });
+  /* Pencarian langsung saat mengetik, hero & filter selalu sinkron */
+  $("heroKeyword").addEventListener("input",function(){
+    $("fKeyword").value=this.value;renderJobs();
+  });
+  $("fKeyword").addEventListener("input",function(){
+    $("heroKeyword").value=this.value;renderJobs();
+  });
+  $("heroCity").addEventListener("change",function(){
+    $("fCity").value=this.value;renderJobs();
+  });
+  $("fCity").addEventListener("change",function(){
+    $("heroCity").value=this.value;renderJobs();
+  });
+  function clearKeyword(focusId){
+    $("heroKeyword").value="";$("fKeyword").value="";
+    renderJobs();$(focusId).focus();
+  }
+  $("heroClear").addEventListener("click",function(){clearKeyword("heroKeyword");});
+  $("fClear").addEventListener("click",function(){clearKeyword("fKeyword");});
   $("resetFilter").addEventListener("click",resetFilters);
   $("emptyReset").addEventListener("click",resetFilters);
   $("heroSearch").addEventListener("submit",function(e){
@@ -938,6 +993,9 @@
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-quick]"),function(btn){
     btn.addEventListener("click",function(){
+      /* Chip populer mulai dari filter bersih agar hasilnya selalu muncul */
+      $("fCity").value="";$("heroCity").value="";
+      $("fCategory").value="";$("fType").value="";
       $("fKeyword").value=btn.getAttribute("data-quick");
       $("heroKeyword").value=btn.getAttribute("data-quick");
       renderJobs();
@@ -1138,61 +1196,6 @@
   renderPoints();
   renderMissions();
   renderApplications();
-})();
-</script>
-<script>
-/* Lowongan live multi-sumber: Remotive + Jobicy + RemoteOK + Arbeitnow */
-(function(){
-  var grid = document.getElementById('remoteGrid');
-  if(!grid) return;
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function money(n){return n ? Number(n).toLocaleString('en-US') : '';}
-  var sources = [
-    { name:'Remotive', load:function(){
-        return fetch('https://remotive.com/api/remote-jobs?limit=20').then(function(r){return r.json();}).then(function(d){
-          return (d.jobs||[]).map(function(j){ return {title:j.title, company:j.company_name, loc:j.candidate_required_location||'Remote', sal:j.salary||'', url:j.url, date:j.publication_date?Date.parse(j.publication_date):0}; });
-        });
-      }},
-    { name:'Jobicy', load:function(){
-        return fetch('https://jobicy.com/api/v2/remote-jobs?count=20').then(function(r){return r.json();}).then(function(d){
-          return (d.jobs||[]).map(function(j){ var sal=''; if(j.annualSalaryMin){ sal='$'+money(j.annualSalaryMin)+(j.annualSalaryMax?' - $'+money(j.annualSalaryMax):'')+' /tahun'; }
-            return {title:j.jobTitle, company:j.companyName, loc:j.jobGeo||'Remote', sal:sal, url:j.url, date:j.pubDate?Date.parse(j.pubDate):0}; });
-        });
-      }},
-    { name:'RemoteOK', load:function(){
-        return fetch('https://remoteok.com/api').then(function(r){return r.json();}).then(function(d){
-          return (Array.isArray(d)?d:[]).filter(function(j){return j && j.position && j.url;}).slice(0,20).map(function(j){ var sal=''; if(j.salary_min){ sal='$'+money(j.salary_min)+(j.salary_max?' - $'+money(j.salary_max):'')+' /tahun'; }
-            return {title:j.position, company:j.company, loc:j.location||'Remote', sal:sal, url:j.url, date:j.date?Date.parse(j.date):0}; });
-        });
-      }},
-    { name:'Arbeitnow', load:function(){
-        return fetch('https://www.arbeitnow.com/api/job-board-api').then(function(r){return r.json();}).then(function(d){
-          return (d.data||[]).slice(0,20).map(function(j){ return {title:j.title, company:j.company_name, loc:(j.location|| (j.remote?'Remote':'Lihat detail')), sal:'', url:j.url, date:j.created_at?j.created_at*1000:0}; });
-        });
-      }}
-  ];
-  Promise.allSettled(sources.map(function(s){ return s.load().then(function(jobs){ return jobs.map(function(j){ j.src=s.name; return j; }); }); }))
-    .then(function(results){
-      var all = [], seen = {};
-      results.forEach(function(res){ if(res.status==='fulfilled'){ res.value.forEach(function(j){ var k=(j.title+'|'+j.company).toLowerCase(); if(!seen[k]){ seen[k]=1; all.push(j); } }); } });
-      if(!all.length){ grid.innerHTML = '<p>Gagal memuat lowongan dari semua sumber saat ini. Coba muat ulang halaman ini.</p>'; return; }
-      all.sort(function(a,b){ return (b.date||0)-(a.date||0); });
-      var shown = all.slice(0,36);
-      grid.innerHTML = shown.map(function(j){
-        var date = j.date ? new Date(j.date).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : '';
-        return '<article class="rjob">'
-          + '<h3>'+esc(j.title)+'</h3>'
-          + '<div class="co">'+esc(j.company)+'</div>'
-          + '<div class="meta">'+esc(j.loc)+(date ? ' &bull; '+esc(date) : '')+'</div>'
-          + (j.sal ? '<div class="sal">'+esc(j.sal)+'</div>' : '')
-          + '<div class="meta">via '+esc(j.src)+'</div>'
-          + '<a class="apply" href="'+esc(j.url)+'" target="_blank" rel="noopener">Lamar di '+esc(j.src)+'</a>'
-          + '</article>';
-      }).join('');
-      var c = document.getElementById('remoteCount');
-      if(c) c.textContent = 'Total '+all.length+' lowongan terkumpul dari 4 sumber, menampilkan '+shown.length+' terbaru.';
-    })
-    .catch(function(){ grid.innerHTML = '<p>Gagal memuat lowongan. Coba muat ulang halaman ini.</p>'; });
 })();
 </script>
 </body>
