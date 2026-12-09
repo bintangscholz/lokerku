@@ -284,6 +284,12 @@
   .quiz-result.pass{background:var(--green-soft);color:var(--green)}
   .quiz-result.fail{background:var(--orange-soft);color:var(--orange-dark)}
   @media (prefers-color-scheme: dark){.quiz-result.fail{color:var(--orange)}}
+  .contact-box{margin-top:22px;border:1.5px solid var(--blue-mid);background:var(--blue-soft);border-radius:16px;padding:18px}
+  .contact-box h4{margin-top:0}
+  .contact-box p{color:var(--muted);font-size:14.5px}
+  .contact-box .contact-value{color:var(--ink);font-weight:800;word-break:break-word}
+  .job-contact{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13.5px;font-weight:600;word-break:break-word}
+  .job-contact svg{flex:none;color:var(--blue)}
   .success-box{text-align:center;padding:18px 6px}
   .success-icon{width:68px;height:68px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 14px}
   .toast{position:fixed;left:50%;transform:translate(-50%,90px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--blue-deep);color:#fff;font-weight:700;padding:14px 20px;border-radius:14px;box-shadow:var(--shadow-lg);z-index:200;transition:transform .3s ease;max-width:min(92vw,480px);text-align:center;font-size:15px}
@@ -319,7 +325,7 @@
     <div>
       <span class="hero-badge"><i></i> Lowongan kerja + misi karier dalam satu tempat</span>
       <h1>Cari kerja lebih cepat, <span class="hl">mulai dari sini.</span></h1>
-      <p class="hero-sub">Temukan lowongan berdasarkan kota dan kategori, lamar langsung, lalu selesaikan Misi Karier untuk mengumpulkan poin dan lencana kesiapan kerja.</p>
+      <p class="hero-sub">Temukan lowongan berdasarkan kota dan kategori, lihat kontak perusahaan yang bisa dihubungi, lalu selesaikan Misi Karier untuk mengumpulkan poin dan lencana kesiapan kerja.</p>
       <form class="search-card" id="heroSearch" role="search">
         <div class="grow search-field">
           <label class="sr-only" for="heroKeyword" style="position:absolute;left:-9999px">Kata kunci pekerjaan</label>
@@ -394,7 +400,7 @@
     <div class="section-head">
       <div>
         <h2 id="jobTitle">Lowongan <span class="accent">terbaru</span></h2>
-        <p>Saring berdasarkan kata kunci, kota, kategori, dan tipe kerja. Ketuk kartu untuk melihat detail dan melamar.</p>
+        <p>Saring berdasarkan kata kunci, kota, kategori, dan tipe kerja. Ketuk kartu untuk melihat detail dan kontak yang bisa dihubungi untuk melamar.</p>
       </div>
     </div>
 
@@ -426,7 +432,7 @@
       <button class="btn btn-ghost" type="button" id="resetFilter" style="padding:8px 16px">Reset filter</button>
     </div>
 
-    <p class="example-note"><strong>Catatan:</strong> lowongan bertanda “Contoh” adalah contoh tampilan awal situs. Lowongan asli dari perusahaan bisa ditambahkan lewat menu <a href="#pasang">Pasang Lowongan</a> di bawah.</p>
+    <p class="example-note"><strong>Catatan:</strong> lowongan bertanda “Contoh” tidak punya perusahaan dan kontak asli, jadi tidak ada tombol kirim lamaran untuk lowongan itu. Lowongan asli mencantumkan kontak atau link resmi dari sumbernya di detail lowongan.</p>
 
     <div class="job-grid" id="jobGrid"></div>
     <div class="empty" id="jobEmpty" hidden>
@@ -502,28 +508,12 @@
     </div>
   </section>
 
-  <!-- ================= LAMARAN SAYA ================= -->
-  <section class="section" id="lamaran" aria-labelledby="appTitle">
-    <div class="section-head">
-      <div>
-        <h2 id="appTitle">Lamaran <span class="accent">saya</span></h2>
-        <p>Lowongan yang sudah kamu lamar lewat situs ini akan tercatat di sini selama sesi berjalan.</p>
-      </div>
-    </div>
-    <div class="app-list" id="appList"></div>
-    <div class="empty" id="appEmpty">
-      <h3>Belum ada lamaran</h3>
-      <p>Pilih lowongan di atas dan ketuk “Lihat &amp; Lamar” untuk mengirim lamaran pertamamu.</p>
-      <div class="btn-row" style="justify-content:center"><a class="btn btn-orange" href="#lowongan">Lihat lowongan</a></div>
-    </div>
-  </section>
-
   <!-- ================= PASANG LOWONGAN ================= -->
   <section class="section" id="pasang" aria-labelledby="postTitle">
     <div class="section-head">
       <div>
         <h2 id="postTitle">Untuk perusahaan: <span class="accent">pasang lowongan</span></h2>
-        <p>Punya posisi kosong? Isi formulir ini dan lowonganmu langsung tampil di daftar di atas.</p>
+        <p>Punya posisi kosong? Isi formulir ini, cantumkan kontak yang bisa dihubungi pelamar, dan lowonganmu langsung tampil di daftar di atas.</p>
       </div>
     </div>
 
@@ -555,9 +545,10 @@
           </label>
           <label class="field"><span>Gaji per bulan (Rp)</span><input class="input" id="jSalary" type="text" inputmode="numeric" placeholder="cth. 4500000"></label>
         </div>
-        <label class="field"><span>Deskripsi &amp; syarat singkat *</span><textarea class="input" id="jDesc" placeholder="Tugas utama, syarat pendidikan/pengalaman, dan cara melamar…"></textarea></label>
+        <label class="field"><span>Kontak yang bisa dihubungi pelamar *</span><input class="input" id="jContact" type="text" placeholder="cth. hr@perusahaan.com / 08xxxxxxxxxx / https://…" autocomplete="off"></label>
+        <label class="field"><span>Deskripsi &amp; syarat singkat *</span><textarea class="input" id="jDesc" placeholder="Tugas utama dan syarat pendidikan/pengalaman…"></textarea></label>
         <div class="btn-row"><button class="btn btn-orange" type="submit">Pasang lowongan</button></div>
-        <p class="hint">Lowongan yang ditambahkan tampil selama sesi ini.</p>
+        <p class="hint">Kontak itu ditampilkan di detail lowongan supaya pelamar menghubungi perusahaanmu langsung. Lowongan yang ditambahkan tampil selama sesi ini.</p>
       </form>
     </div>
   </section>
@@ -569,7 +560,7 @@
     </div>
     <details class="faq">
       <summary>Apakah melamar di LokerKu berbayar?</summary>
-      <p>Tidak. Mencari lowongan, melamar, dan menyelesaikan Misi Karier gratis untuk pencari kerja. Hati-hati terhadap pihak yang meminta bayaran mengatasnamakan lowongan — perusahaan yang sah tidak memungut biaya dari kandidat.</p>
+      <p>Tidak. Mencari lowongan dan menyelesaikan Misi Karier gratis untuk pencari kerja. Melamarnya langsung ke perusahaan lewat kontak atau link resmi yang tercantum di detail lowongan — tidak ada form kirim lamaran di situs ini. Hati-hati terhadap pihak yang meminta bayaran mengatasnamakan lowongan — perusahaan yang sah tidak memungut biaya dari kandidat.</p>
     </details>
     <details class="faq">
       <summary>Poin Misi Karier bisa ditukar apa?</summary>
@@ -577,7 +568,7 @@
     </details>
     <details class="faq">
       <summary>Bagaimana cara perusahaan memasang lowongan?</summary>
-      <p>Isi formulir “Pasang Lowongan” di halaman ini: judul posisi, nama perusahaan, kota, kategori, dan deskripsi. Lowongan langsung tampil di daftar selama sesi berjalan.</p>
+      <p>Isi formulir “Pasang Lowongan” di halaman ini: judul posisi, nama perusahaan, kota, kategori, deskripsi, dan kontak yang bisa dihubungi pelamar (email, WhatsApp, atau link lamaran). Kontak itu yang ditampilkan di detail lowongan.</p>
     </details>
     <details class="faq">
       <summary>Tips agar lamaran dilirik perusahaan?</summary>
@@ -601,7 +592,6 @@
         <a href="#lowongan">Cari lowongan</a>
         <a href="#misi">Misi Karier</a>
         <a href="#cv">Profil &amp; CV</a>
-        <a href="#lamaran">Lamaran saya</a>
       </nav>
       <nav class="foot-links" aria-label="Tautan perusahaan">
         <b>Perusahaan</b>
@@ -611,12 +601,12 @@
     </div>
     <div class="foot-bottom">
       <span>© <span id="year"></span> LokerKu</span>
-      <span>Lowongan bertanda “Contoh” adalah contoh tampilan awal.</span>
+      <span>Lowongan bertanda “Contoh” tidak punya kontak asli. Lowongan asli mencantumkan kontak/link resmi sumbernya.</span>
     </div>
   </div>
 </footer>
 
-<!-- ================= MODAL DETAIL & LAMAR ================= -->
+<!-- ================= MODAL DETAIL & KONTAK ================= -->
 <div class="modal-backdrop" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div id="modalBody"></div>
@@ -684,7 +674,7 @@
      icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>'},
     {key:"save3",points:30,title:"Simpan 3 lowongan favorit",desc:"Ketuk ikon penanda pada lowongan yang menarik untuk menyimpannya.",action:"Cari lowongan",target:"#lowongan",
      icon:'<path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'},
-    {key:"apply",points:100,title:"Lamar lowongan pertama",desc:"Kirim lamaran pertamamu lewat tombol “Lihat & Lamar” pada kartu lowongan.",action:"Lihat lowongan",target:"#lowongan",
+    {key:"apply",points:100,title:"Cek kontak lowongan pertama",desc:"Buka detail lowongan dan lihat kontak atau link resmi yang bisa dihubungi. Melamarnya langsung ke perusahaan, bukan lewat form di sini.",action:"Lihat lowongan",target:"#lowongan",
      icon:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>'},
     {key:"quiz",points:60,title:"Kuis kesiapan kerja",desc:"Jawab 5 soal singkat seputar melamar & wawancara. Benar minimal 3 untuk lulus.",action:"Mulai kuis",target:null,
      icon:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'}
@@ -708,8 +698,6 @@
     points:0,
     done:{},
     saved:{},
-    applied:{},
-    applications:[],
     profile:null
   };
 
@@ -857,7 +845,7 @@
     });
   }
   function jobHaystack(j){
-    return normalizeText([j.title,j.company,j.city,j.category,j.type,
+    return normalizeText([j.title,j.company,j.city,j.category,j.type,j.contact,j.source,j.sourceUrl,j.applyUrl,j.url,
       (j.tags||[]).join(" "),j.desc,(j.req||[]).join(" "),
       j.salaryMin,j.salaryMax].join(" "));
   }
@@ -893,9 +881,46 @@
     list.sort(function(a,b){return sort==="salary"?(b.salaryMax-a.salaryMax):(a.days-b.days||b.id-a.id);});
     return list;
   }
+  /* Kontak yang bisa dihubungi, sesuai data lowongannya:
+     lowongan dari API memakai link resmi sumbernya (url/applyUrl/sourceUrl),
+     lowongan yang dipasang di sini memakai kontak yang diisi perusahaan.
+     Lowongan contoh tidak punya kontak asli -> tidak ada tombol kirim. */
+  function contactInfo(j){
+    var raw=String(j.contact||j.contactUrl||j.applyUrl||j.sourceUrl||j.url||"").trim();
+    if(!raw)return null;
+    var source=String(j.source||"").trim();
+    var href="",kind="Kontak perusahaan";
+    if(/^https?:\/\//i.test(raw)){
+      href=raw;
+      kind=source?("Link resmi dari "+source):"Link lamaran resmi";
+    }else if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)){
+      href="mailto:"+raw;kind="Email perusahaan";
+    }else{
+      var digits=raw.replace(/[^\d]/g,"");
+      if(digits.length>=9){
+        var wa=digits.charAt(0)==="0"?("62"+digits.slice(1)):digits;
+        href="https://wa.me/"+wa;kind="WhatsApp perusahaan";
+      }
+    }
+    return {raw:raw,href:href,kind:kind,source:source};
+  }
+  function contactButton(c){
+    if(!c||!c.href)return "";
+    var label=c.href.indexOf("mailto:")===0?"Email perusahaan"
+      :c.href.indexOf("https://wa.me/")===0?"Chat WhatsApp perusahaan"
+      :"Hubungi / lamar di situs resmi \u2197";
+    var ext=c.href.indexOf("http")===0?' target="_blank" rel="noopener noreferrer"':"";
+    return '<div class="btn-row"><a class="btn btn-orange" style="flex:1" href="'+esc(c.href)+'"'+ext+'>'+label+'</a></div>';
+  }
   function jobCard(j){
-    var saved=!!state.saved[j.id], applied=!!state.applied[j.id];
+    var saved=!!state.saved[j.id];
     var tokens=queryTokens($("fKeyword").value);
+    var c=contactInfo(j);
+    var contactLine=c
+      ? '<p class="job-contact">'+icon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',15)
+        +'<span>'+esc(c.kind)+': '+esc(c.raw)+'</span></p>'
+      : '<p class="job-contact">'+icon('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',15)
+        +'<span>'+(j.example?"Contoh \u2014 tanpa kontak asli":"Kontak belum dicantumkan")+'</span></p>';
     return '<article class="job-card">'
       +'<div class="job-top">'
       +'<span class="job-avatar" style="background:'+avatarColor(j.company)+'">'+esc(j.company.charAt(0).toUpperCase())+'</span>'
@@ -910,10 +935,12 @@
       +'</div>'
       +'<div class="job-tags">'
       +(j.example?'<span class="tag orange">Contoh</span>':'<span class="tag orange">Baru dipasang</span>')
+      +(j.source?'<span class="tag">Sumber: '+esc(j.source)+'</span>':"")
       +(j.tags||[]).slice(0,3).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")
       +'</div>'
+      +contactLine
       +'<div class="job-foot"><span class="salary">'+fmtSalary(j)+'<small>per bulan</small></span>'
-      +'<button type="button" class="btn '+(applied?"btn-ghost":"btn-orange")+'" style="padding:10px 16px" data-open="'+j.id+'">'+(applied?"Sudah dilamar":"Lihat &amp; Lamar")+'</button>'
+      +'<button type="button" class="btn btn-orange" style="padding:10px 16px" data-open="'+j.id+'">Lihat detail &amp; kontak</button>'
       +'</div></article>';
   }
   function renderJobs(){
@@ -1003,7 +1030,7 @@
     });
   });
 
-  /* ---------------- Modal detail & lamar ---------------- */
+  /* ---------------- Modal detail & kontak ---------------- */
   var currentJob=null;
   function openModal(id){$(id).classList.add("open");document.body.style.overflow="hidden";}
   function closeModal(id){$(id).classList.remove("open");document.body.style.overflow="";}
@@ -1021,8 +1048,16 @@
     var j=null;for(var i=0;i<jobs.length;i++)if(jobs[i].id===id)j=jobs[i];
     if(!j)return;
     currentJob=j;
-    var applied=!!state.applied[j.id];
-    var prefillName=state.profile?state.profile.name:"";
+    var c=contactInfo(j);
+    var contactBox=c
+      ? '<div class="contact-box"><h4>Kontak yang bisa dihubungi</h4>'
+        +'<p>Perusahaan: <span class="contact-value">'+esc(j.company)+'</span></p>'
+        +'<p>'+esc(c.kind)+': <span class="contact-value">'+esc(c.raw)+'</span></p>'
+        +(c.source?'<p>Sumber lowongan: <span class="contact-value">'+esc(c.source)+'</span></p>':"")
+        +contactButton(c)
+        +'<p class="hint">Melamarnya langsung lewat kontak/link resmi di atas ya.</p></div>'
+      : '<div class="contact-box"><h4>Kontak yang bisa dihubungi</h4>'
+        +'<p>Lowongan contoh ini tidak punya perusahaan dan kontak asli, jadi tidak ada yang bisa dihubungi untuk lowongan ini.</p></div>';
     $("modalBody").innerHTML=
       '<div class="modal-head">'
       +'<span class="job-avatar" style="background:'+avatarColor(j.company)+'">'+esc(j.company.charAt(0).toUpperCase())+'</span>'
@@ -1032,61 +1067,16 @@
       +'</div>'
       +'<div class="job-tags">'
       +(j.example?'<span class="tag orange">Contoh lowongan</span>':'<span class="tag orange">Baru dipasang</span>')
+      +(j.source?'<span class="tag">Sumber: '+esc(j.source)+'</span>':"")
       +'<span class="tag">'+esc(j.city)+'</span><span class="tag">'+esc(j.type)+'</span>'
       +'<span class="tag">'+esc(j.category)+'</span><span class="tag">'+fmtSalary(j)+' / bulan</span>'
       +'<span class="tag">Diposting '+daysLabel(j.days).toLowerCase()+'</span></div>'
       +'<h4>Deskripsi pekerjaan</h4><p class="desc">'+esc(j.desc)+'</p>'
       +(j.req&&j.req.length?'<h4>Persyaratan</h4><ul>'+j.req.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul>':"")
-      +(applied
-        ? '<div class="success-box"><span class="success-icon">'+icon('<path d="M20 6 9 17l-5-5"/>',32)+'</span>'
-          +'<h3>Kamu sudah melamar posisi ini</h3><p style="color:var(--muted);margin-top:6px">Lamaranmu tercatat di bagian “Lamaran saya”.</p>'
-          +'<div class="btn-row" style="justify-content:center"><a class="btn btn-blue" href="#lamaran" id="gotoApps">Lihat lamaran saya</a></div></div>'
-        : '<h4>Lamar posisi ini</h4>'
-          +'<form id="applyForm" novalidate>'
-          +'<div class="form-grid">'
-          +'<label class="field"><span>Nama lengkap *</span><input class="input" id="aName" type="text" value="'+esc(prefillName)+'" placeholder="Nama kamu" autocomplete="name"></label>'
-          +'<label class="field"><span>Email / No. WhatsApp *</span><input class="input" id="aContact" type="text" placeholder="cth. nama@email.com" autocomplete="email"></label>'
-          +'</div>'
-          +'<label class="field"><span>Pesan singkat untuk perusahaan</span><textarea class="input" id="aMsg" placeholder="Kenapa kamu cocok untuk posisi ini? Sebutkan pengalaman/keahlian yang relevan…"></textarea></label>'
-          +'<div class="btn-row"><button class="btn btn-orange" type="submit" style="flex:1">Kirim lamaran</button></div>'
-          +'<p class="hint">Lamaran tercatat di bagian “Lamaran saya” selama sesi ini.</p>'
-          +'</form>');
+      +contactBox;
     openModal("jobModal");
     $("modalClose").addEventListener("click",function(){closeModal("jobModal");});
-    var goto=$("gotoApps");
-    if(goto)goto.addEventListener("click",function(){closeModal("jobModal");});
-    var form=$("applyForm");
-    if(form)form.addEventListener("submit",function(e){
-      e.preventDefault();
-      var name=$("aName").value.trim(), contact=$("aContact").value.trim();
-      if(!name||!contact){toast("Isi nama dan kontak dulu ya.");return;}
-      state.applied[currentJob.id]=true;
-      state.applications.unshift({job:currentJob,name:name,contact:contact,when:new Date()});
-      renderJobs();renderApplications();
-      $("modalBody").innerHTML=
-        '<div class="success-box"><span class="success-icon">'+icon('<path d="M20 6 9 17l-5-5"/>',32)+'</span>'
-        +'<h2>Lamaran terkirim!</h2>'
-        +'<p style="color:var(--muted);margin-top:8px">Lamaranmu untuk <strong>'+esc(currentJob.title)+'</strong> di '+esc(currentJob.company)+' sudah tercatat. Semoga berhasil, '+esc(name.split(" ")[0])+'!</p>'
-        +'<div class="btn-row" style="justify-content:center">'
-        +'<a class="btn btn-blue" href="#lamaran" id="gotoApps2">Lihat lamaran saya</a>'
-        +'<button class="btn btn-ghost" type="button" id="successClose">Tutup</button></div></div>';
-      $("successClose").addEventListener("click",function(){closeModal("jobModal");});
-      $("gotoApps2").addEventListener("click",function(){closeModal("jobModal");});
-      completeMission("apply");
-    });
-  }
-
-  /* ---------------- Lamaran saya ---------------- */
-  function renderApplications(){
-    var has=state.applications.length>0;
-    $("appEmpty").style.display=has?"none":"";
-    $("appList").innerHTML=state.applications.map(function(a){
-      var t=a.when.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
-      return '<div class="app-item">'
-        +'<span class="job-avatar" style="background:'+avatarColor(a.job.company)+'">'+esc(a.job.company.charAt(0).toUpperCase())+'</span>'
-        +'<div><h3>'+esc(a.job.title)+'</h3><p>'+esc(a.job.company)+' · '+esc(a.job.city)+' · dilamar pukul '+t+'</p></div>'
-        +'<span class="status">Terkirim</span></div>';
-    }).join("");
+    completeMission("apply");
   }
 
   /* ---------------- Profil & CV ---------------- */
@@ -1172,15 +1162,17 @@
   $("postForm").addEventListener("submit",function(e){
     e.preventDefault();
     var title=$("jTitle").value.trim(), company=$("jCompany").value.trim(),
-        city=$("jCity").value.trim(), desc=$("jDesc").value.trim();
-    if(!title||!company||!city||!desc){toast("Lengkapi judul, perusahaan, kota, dan deskripsi dulu ya.");return;}
+        city=$("jCity").value.trim(), desc=$("jDesc").value.trim(),
+        contact=$("jContact").value.trim();
+    if(!title||!company||!city||!desc||!contact){toast("Lengkapi judul, perusahaan, kota, kontak, dan deskripsi dulu ya.");return;}
+    if(!contactInfo({contact:contact}).href){toast("Kontaknya isi email, nomor WhatsApp, atau link https yang valid ya.");return;}
     var salary=parseInt(($("jSalary").value||"").replace(/[^\d]/g,""),10)||0;
     var maxId=jobs.reduce(function(m,j){return Math.max(m,j.id);},0);
     jobs.unshift({
       id:maxId+1,title:title,company:company,city:city,
       category:$("jCategory").value,type:$("jType").value,
       salaryMin:salary,salaryMax:salary,days:0,tags:[$("jCategory").value.split(" ")[0]],
-      desc:desc,req:[],example:false
+      desc:desc,req:[],example:false,contact:contact
     });
     e.target.reset();
     refreshFilterOptions();
@@ -1195,7 +1187,6 @@
   renderJobs();
   renderPoints();
   renderMissions();
-  renderApplications();
 })();
 </script>
 </body>
